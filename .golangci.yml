@@ -1,0 +1,21 @@
+version: "2"
+
+formatters:
+  enable:
+    - goimports
+
+linters:
+  settings:
+    staticcheck:
+      # same checks as golangci-lint v1 (stylecheck and quickfix checks were not enabled)
+      checks:
+        - all
+        - -ST*
+        - -QF*
+  exclusions:
+    # same default exclusions as golangci-lint v1
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling

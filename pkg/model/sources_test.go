@@ -14,7 +14,8 @@ func TestMutableSource(t *testing.T) {
 
 func TestMutableSourceNextShouldReturnFalseBeforeValueIsSetted(t *testing.T) {
 	source := model.NewMutableSource()
-	for range source.Values() {
+	for _, err := range source.Values() {
+		assert.NoError(t, err)
 		assert.Fail(t, "Should not have any value")
 	}
 }
@@ -23,7 +24,8 @@ func TestMutableSourceNextShouldReturnTrueAfterValueIsSetted(t *testing.T) {
 	source := model.NewMutableSource()
 	source.SetValues(model.NewDictionary())
 	done := false
-	for range source.Values() {
+	for _, err := range source.Values() {
+		assert.NoError(t, err)
 		if !done {
 			done = true
 		} else {
