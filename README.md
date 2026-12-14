@@ -141,9 +141,9 @@ The following types of masks can be used :
   * [`range`](#range) is to mask a integer value by a range of value (e.g. replace `5` by `[0,10]`).
   * [`duration`](#duration) is to mask a date by adding or removing a certain number of days.
 * Re-identification and coherence preservation
-  * [`hash`](#hash) is to mask with a value from a list by matching the original value, allowing to mask a value the same way every time.
-  * [`hashInUri`](#hashinuri) is to mask with a value from an external resource, by matching the original value, allowing to mask a value the same way every time.
-  * [`hashInCSV`](#hashincsv) is to mask with a value from an external CSV resource, by matching the original value, allowing to mask a value the same way every time.
+  * [`hash`](#hash) selects a value from a list, reproducibly for a given input and seed.
+  * [`hashInUri`](#hashinuri) uses the same selection rule with an external list.
+  * [`hashInCSV`](#hashincsv) uses the same selection rule to select a CSV row.
   * [`fromCache`](#fromcache) is a mask to obtain a value from a cache.
   * [`ff1`](#ff1) mask allows the use of <abbr title="Format Preserving Encryption">FPE</abbr> which enable private-key based re-identification.
   * [`sha3`](#sha3) masks will apply a variable length cryptographic hash (SHAKE variable-output-length hash function defined by FIPS-202) and then apply a base-conversion to the output.
@@ -407,7 +407,11 @@ This example will mask the `surname` field of the input jsonlines with a random 
         - "Sapphire City"
 ```
 
-This example will mask the `town` field of the input jsonlines with a value from the `hash` list. The value will be chosen thanks to a hashing of the original value, allowing the output to be always the same in case of identical inputs.
+This example replaces `town` with a value from the list. `hash`, `hashInUri` and `hashInCSV` select an entry using HMAC-SHA256 keyed by the seed. Their template equivalents (`MaskHash`, `MaskHashInUri` and `MaskHashInCSV`) use the same seed rules.
+
+To reproduce a mapping across runs, keep the choices in the same order and set the same positive `seed` in the configuration or pass `--seed` on the command line (which takes precedence). Without an explicit seed, PIMO uses a time-based seed: identical inputs still match within a run, but mappings can change between runs. A mask's `seed.field` also incorporates the selected field from the current record; if the field is missing, only the global seed is used.
+
+**Compatibility and privacy:** Outputs differ from PIMO v1.32.1 and earlier, which ignored the seed. If datasets must still join on a pseudonym, regenerate them together. Different inputs or seeds can select the same entry, especially with short lists. A time-based, small or disclosed seed is not a strong secret; do not rely on it to protect enumerable identifiers from re-identification.
 
 [Return to list of masks](#possible-masks)
 
@@ -446,7 +450,7 @@ masking:
         trim: true            # optional: trim space in values and headers, default: false
 ```
 
-The selected field's data will be masked with random values selected from a CSV file available at the specified URL (a GitHub gist in this case). The value will be chosen thanks to a hashing of the original value, allowing the output to be always the same in case of identical inputs.
+The selected field is replaced with a row from the CSV at the specified URL. The original value and the seed select the row as described under [Hash](#hash); when `header` is true the header is never selected.
 
 See [RandomChoiceInCSV](#randomchoiceincsv) for a detailed breakdown of the example configuration.
 

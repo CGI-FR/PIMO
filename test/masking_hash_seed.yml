@@ -1,0 +1,24 @@
+version: "1"
+seed: 42
+masking:
+  - selector: {jsonpath: each}
+    seed: &local {field: region.name}
+    mask:
+      template-each:
+        template: '{{MaskHashInURI "file://hash-choices.txt" .it}}'
+  - selector: {jsonpath: list}
+    seed: *local
+    mask: {hash: [A, B, C, D, E, F, G]}
+  - selector: {jsonpath: uri}
+    seed: *local
+    mask: {hashInUri: "file://hash-choices.txt"}
+  - selector: {jsonpath: csv}
+    seed: *local
+    mask: {hashInCSV: {uri: "file://hash-choices.csv", header: true}}
+  - selector: {jsonpath: raw}
+    seed: *local
+    mask: {hashInCSV: {uri: "file://hash-choices.txt"}}
+  - selector: {jsonpath: tpl}
+    seed: *local
+    mask:
+      template: '{{with .tpl}}{{MaskHash (list "A" "B" "C" "D" "E" "F" "G") .}}/{{MaskHashInUri "file://hash-choices.txt" .}}{{end}}'

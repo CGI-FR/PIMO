@@ -59,6 +59,7 @@ githooks/** text eol=lf
 
 # Serialisation
 *.json     text
+schema/v1/pimo.schema.json text eol=lf
 *.toml     text
 *.xml      text
 *.yaml     text

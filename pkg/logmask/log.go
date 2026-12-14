@@ -40,7 +40,7 @@ func (me MaskEngine) Mask(e model.Entry, context ...model.Dictionary) (model.Ent
 	var output bytes.Buffer
 
 	if me.message != nil {
-		if err := me.message.Execute(&output, context[0].UnpackUnordered()); err != nil {
+		if err := context[0].ExecuteTemplate(&output, me.message); err != nil {
 			return nil, err
 		}
 	} else {

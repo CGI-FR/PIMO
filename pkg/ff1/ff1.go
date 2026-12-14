@@ -250,7 +250,7 @@ func fromFF1Domain(value string, domain string, preserved map[int]rune) string {
 
 func executeTemplate(engine *template.Engine, contexts []model.Dictionary, value string, err error) (string, error) {
 	var output bytes.Buffer
-	if err := engine.Execute(&output, contexts[0].UnpackUnordered()); err != nil {
+	if err := contexts[0].ExecuteTemplate(&output, engine); err != nil {
 		return "", err
 	}
 	log.Warn().Str("value", value).Str("replacement", output.String()).AnErr("error", err).Msg("catched error on FF1 mask")

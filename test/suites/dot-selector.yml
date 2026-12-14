@@ -221,6 +221,7 @@ testcases:
   - script: |-
       cat > masking.yml <<EOF
       version: "1"
+      seed: 42
       masking:
         - selector:
             jsonpath: "."
@@ -232,18 +233,19 @@ testcases:
       echo '{ "existing": "value" }' | pimo
     assertions:
     - result.code ShouldEqual 0
-    - result.systemout ShouldEqual '"Maria"'
+    - result.systemout ShouldEqual '"Rolande"'
   - script: |-
       pimo --empty-input
     assertions:
     - result.code ShouldEqual 0
-    - result.systemout ShouldEqual '"Maria"'
+    - result.systemout ShouldEqual '"Rolande"'
 
 - name: mask hashInCSV
   steps:
   - script: |-
       cat > masking.yml <<EOF
       version: "1"
+      seed: 42
       masking:
         - selector:
             jsonpath: "."
@@ -256,12 +258,12 @@ testcases:
       echo '{ "existing": "value" }' | pimo
     assertions:
     - result.code ShouldEqual 0
-    - result.systemout ShouldEqual '{"0":"Patricia","1":"Garnier","2":"patricia.garnier@yopmail.fr"}'
+    - result.systemout ShouldEqual '{"0":"Jean-Claude","1":"Leclercq","2":"jean-claude.leclercq@yopmail.fr"}'
   - script: |-
       pimo --empty-input
     assertions:
     - result.code ShouldEqual 0
-    - result.systemout ShouldEqual '{"0":"Patricia","1":"Garnier","2":"patricia.garnier@yopmail.fr"}'
+    - result.systemout ShouldEqual '{"0":"Jean-Claude","1":"Leclercq","2":"jean-claude.leclercq@yopmail.fr"}'
 
 - name: mask incremental
   steps:

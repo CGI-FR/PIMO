@@ -37,12 +37,42 @@ testcases:
               - "Marcel"
       EOF
   - script: |-
-      echo '{"name": "Toto"}' | pimo > first.txt
+      echo '{"name": "Toto"}' | pimo --seed 42 > first.txt
   - script: |-
-      echo '{"name": "Toto"}' | pimo > second.txt
+      echo '{"name": "Toto"}' | pimo --seed 42 > second.txt
   - script: |-
       diff first.txt second.txt
     assertions:
+    - result.code ShouldEqual 0
     - result.systemout ShouldBeEmpty
   - script: rm -f first.txt
   - script: rm -f second.txt
+
+- name: list, URI, CSV and template hashes follow the same global and record seeds
+  steps:
+  - script: |-
+      printf '%s\n' A B C D E F G > hash-choices.txt
+      { echo choice; cat hash-choices.txt; } > hash-choices.csv
+      for region in '{"name":"north"}' '{"name":"south"}' '{}' '{"name":"north"}'; do
+        printf '{"region":%s,"list":"E123456","uri":"E123456","csv":"E123456","raw":"E123456","tpl":"E123456","each":["E123456","E123456"]}\n' "$region"
+      done > hash-input.jsonl
+  - script: |-
+      pimo -c ../masking_hash_seed.yml < hash-input.jsonl > hash-output.jsonl && diff -u - hash-output.jsonl <<'EOF'
+      {"region":{"name":"north"},"list":"C","uri":"C","csv":{"choice":"C"},"raw":{"0":"C"},"tpl":"C/C","each":["C","C"]}
+      {"region":{"name":"south"},"list":"A","uri":"A","csv":{"choice":"A"},"raw":{"0":"A"},"tpl":"A/A","each":["A","A"]}
+      {"region":{},"list":"D","uri":"D","csv":{"choice":"D"},"raw":{"0":"D"},"tpl":"D/D","each":["D","D"]}
+      {"region":{"name":"north"},"list":"C","uri":"C","csv":{"choice":"C"},"raw":{"0":"C"},"tpl":"C/C","each":["C","C"]}
+      EOF
+    assertions:
+    - result.code ShouldEqual 0
+    - result.systemerr ShouldBeEmpty
+  - script: |-
+      pimo --seed 2 -c ../masking_hash_seed.yml < hash-input.jsonl > hash-output.jsonl && diff -u - hash-output.jsonl <<'EOF'
+      {"region":{"name":"north"},"list":"F","uri":"F","csv":{"choice":"F"},"raw":{"0":"F"},"tpl":"F/F","each":["F","F"]}
+      {"region":{"name":"south"},"list":"C","uri":"C","csv":{"choice":"C"},"raw":{"0":"C"},"tpl":"C/C","each":["C","C"]}
+      {"region":{},"list":"F","uri":"F","csv":{"choice":"F"},"raw":{"0":"F"},"tpl":"F/F","each":["F","F"]}
+      {"region":{"name":"north"},"list":"F","uri":"F","csv":{"choice":"F"},"raw":{"0":"F"},"tpl":"F/F","each":["F","F"]}
+      EOF
+    assertions:
+    - result.code ShouldEqual 0
+    - result.systemerr ShouldBeEmpty

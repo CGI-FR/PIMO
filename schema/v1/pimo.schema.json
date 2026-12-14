@@ -681,17 +681,17 @@
           "items": true,
           "type": "array",
           "title": "Hash Mask",
-          "description": "Replace the input value with a value chosen deterministically from a constant list, the same input will always be replaced by the same output"
+          "description": "Select a value from a constant list using a hash of the input keyed by the seed"
         },
         "hashInUri": {
           "type": "string",
           "title": "Hash in URI Mask",
-          "description": "Replace the input value with a value chosen deterministically from an external resource (1 line = 1 value), the same input will always be replaced by the same output"
+          "description": "Select a value from an external resource (1 line = 1 value) using a hash of the input keyed by the seed"
         },
         "hashInCSV": {
           "$ref": "#/$defs/ChoiceInCSVType",
           "title": "Hash in CSV",
-          "description": "Replace the input value with a record chosen deterministically from an external CSV resource, the same input will always be replaced by the same output"
+          "description": "Select a record from an external CSV resource using a hash of the input keyed by the seed"
         },
         "randDate": {
           "$ref": "#/$defs/RandDateType",
