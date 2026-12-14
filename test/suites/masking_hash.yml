@@ -37,9 +37,9 @@ testcases:
               - "Marcel"
       EOF
   - script: |-
-      echo '{"name": "Toto"}' | pimo --seed 42 > first.txt
+      echo '{"name": "Toto"}' | pimo > first.txt
   - script: |-
-      echo '{"name": "Toto"}' | pimo --seed 42 > second.txt
+      echo '{"name": "Toto"}' | pimo > second.txt
   - script: |-
       diff first.txt second.txt
     assertions:
@@ -47,6 +47,30 @@ testcases:
     - result.systemout ShouldBeEmpty
   - script: rm -f first.txt
   - script: rm -f second.txt
+
+- name: hashes without seed keep the PIMO 1.x mapping
+  steps:
+  - script: |-
+      printf '%s\n' A B C D E F G > hash-choices.txt
+      { echo choice; cat hash-choices.txt; } > hash-choices.csv
+      for v in E123456 E654321 Toto; do
+        printf '{"list":"%s","uri":"%s","csv":"%s","raw":"%s","tpl":"%s","each":["%s","%s"],"nested":[{"value":"%s"}]}\n' $v $v $v $v $v $v $v $v
+      done > hash-legacy-input.jsonl
+      cat > hash-legacy-expected.jsonl <<'EOF'
+      {"list":"C","uri":"C","csv":{"choice":"C"},"raw":{"0":"C"},"tpl":"C/C","each":["C","C"],"nested":[{"value":"C"}]}
+      {"list":"E","uri":"E","csv":{"choice":"E"},"raw":{"0":"E"},"tpl":"E/E","each":["E","E"],"nested":[{"value":"E"}]}
+      {"list":"B","uri":"B","csv":{"choice":"B"},"raw":{"0":"B"},"tpl":"B/B","each":["B","B"],"nested":[{"value":"B"}]}
+      EOF
+  - script: |-
+      pimo -c ../masking_hash_legacy.yml < hash-legacy-input.jsonl | diff -u hash-legacy-expected.jsonl -
+    assertions:
+    - result.code ShouldEqual 0
+    - result.systemout ShouldBeEmpty
+  - script: |-
+      pimo --seed 0 -c ../masking_hash_legacy.yml < hash-legacy-input.jsonl | diff -u hash-legacy-expected.jsonl -
+    assertions:
+    - result.code ShouldEqual 0
+    - result.systemout ShouldBeEmpty
 
 - name: list, URI, CSV and template hashes follow the same global and record seeds
   steps:

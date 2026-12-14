@@ -18,10 +18,11 @@ type MaskEngine struct {
 	seeder    model.Seeder
 }
 
-func buildDefinition(masks []model.MaskType, globalSeed int64) model.Definition {
+func buildDefinition(masks []model.MaskType, globalSeed, hashSeed int64) model.Definition {
 	definition := model.Definition{
 		Version:   "1",
 		Seed:      globalSeed,
+		HashSeed:  hashSeed,
 		Functions: nil,
 		Masking:   []model.Masking{},
 		Caches:    nil,
@@ -38,13 +39,13 @@ func buildDefinition(masks []model.MaskType, globalSeed int64) model.Definition 
 }
 
 // NewMask return a MaskEngine from a value
-func NewMask(segment model.SegmentType, caches map[string]model.Cache, fns tmpl.FuncMap, seed int64, seeder model.Seeder, seedField string) (MaskEngine, error) {
+func NewMask(segment model.SegmentType, caches map[string]model.Cache, fns tmpl.FuncMap, seed, hashSeed int64, seeder model.Seeder, seedField string) (MaskEngine, error) {
 	var err error
 
 	pipelines := map[string]model.Pipeline{}
 
 	for groupname, masks := range segment.Match {
-		definition := buildDefinition(masks, seed)
+		definition := buildDefinition(masks, seed, hashSeed)
 		pipeline := model.NewPipeline(nil)
 		pipeline, _, err = model.BuildPipeline(pipeline, definition, caches, fns, "", "")
 		if err != nil {
@@ -54,7 +55,7 @@ func NewMask(segment model.SegmentType, caches map[string]model.Cache, fns tmpl.
 		pipelines[groupname] = pipeline
 	}
 
-	nomatchdef := buildDefinition(segment.NoMatch, seed)
+	nomatchdef := buildDefinition(segment.NoMatch, seed, hashSeed)
 	nomatchpip := model.NewPipeline(nil)
 	nomatchpip, _, err = model.BuildPipeline(nomatchpip, nomatchdef, caches, fns, "", "")
 	if err != nil {
@@ -158,7 +159,7 @@ func Factory(conf model.MaskFactoryConfiguration) (model.MaskEngine, bool, error
 		h := fnv.New64a()
 		h.Write([]byte(conf.Masking.Selector.Jsonpath))
 		conf.Seed += int64(h.Sum64()) //nolint:gosec
-		mask, err := NewMask(conf.Masking.Mask.Segment, conf.Cache, conf.Functions, conf.Seed, seeder, conf.Masking.Seed.Field)
+		mask, err := NewMask(conf.Masking.Mask.Segment, conf.Cache, conf.Functions, conf.Seed, conf.HashSeed, seeder, conf.Masking.Seed.Field)
 		if err != nil {
 			return mask, true, err
 		}

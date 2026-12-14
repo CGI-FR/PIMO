@@ -1,0 +1,23 @@
+version: "1"
+masking:
+  - selector: {jsonpath: each}
+    mask:
+      template-each:
+        template: '{{MaskHashInURI "file://hash-choices.txt" .it}}'
+  - selector: {jsonpath: list}
+    mask: {hash: [A, B, C, D, E, F, G]}
+  - selector: {jsonpath: uri}
+    mask: {hashInUri: "file://hash-choices.txt"}
+  - selector: {jsonpath: csv}
+    mask: {hashInCSV: {uri: "file://hash-choices.csv", header: true}}
+  - selector: {jsonpath: raw}
+    mask: {hashInCSV: {uri: "file://hash-choices.txt"}}
+  - selector: {jsonpath: tpl}
+    mask:
+      template: '{{with .tpl}}{{MaskHash (list "A" "B" "C" "D" "E" "F" "G") .}}/{{MaskHashInUri "file://hash-choices.txt" .}}{{end}}'
+  - selector: {jsonpath: nested}
+    mask:
+      pipe:
+        masking:
+          - selector: {jsonpath: value}
+            mask: {hash: [A, B, C, D, E, F, G]}

@@ -681,17 +681,17 @@
           "items": true,
           "type": "array",
           "title": "Hash Mask",
-          "description": "Select a value from a constant list using a hash of the input keyed by the seed"
+          "description": "Select a value from a constant list using a hash of the input, keyed by the seed when one is configured"
         },
         "hashInUri": {
           "type": "string",
           "title": "Hash in URI Mask",
-          "description": "Select a value from an external resource (1 line = 1 value) using a hash of the input keyed by the seed"
+          "description": "Select a value from an external resource (1 line = 1 value) using a hash of the input, keyed by the seed when one is configured"
         },
         "hashInCSV": {
           "$ref": "#/$defs/ChoiceInCSVType",
           "title": "Hash in CSV",
-          "description": "Select a record from an external CSV resource using a hash of the input keyed by the seed"
+          "description": "Select a record from an external CSV resource using a hash of the input, keyed by the seed when one is configured"
         },
         "randDate": {
           "$ref": "#/$defs/RandDateType",

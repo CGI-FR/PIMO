@@ -135,7 +135,7 @@ func BuildPipeline(pipeline Pipeline, conf Definition, caches map[string]Cache, 
 					nbArg++
 				}
 
-				configuration := MaskFactoryConfiguration{Masking: virtualMask, Seed: conf.Seed, Cache: caches, Functions: functions}
+				configuration := MaskFactoryConfiguration{Masking: virtualMask, Seed: conf.Seed, HashSeed: conf.HashSeed, Cache: caches, Functions: functions}
 
 				for _, factory := range maskFactories {
 					mask, present, err := factory(configuration)
@@ -257,12 +257,16 @@ func LoadPipelineDefintionFromOneLiner(oneLine []string) (Definition, error) {
 	return conf, nil
 }
 
-// setSeed compute seed from current nano second if seedValue is 0
+// SetSeed computes the seed from the current nanosecond if seedValue is 0.
+// HashSeed keeps the configured value so that hash masks stay deterministic without a seed.
 func (conf *Definition) SetSeed(seedValue int64) {
 	switch {
 	case seedValue > 0:
-		conf.Seed = seedValue
+		conf.Seed, conf.HashSeed = seedValue, seedValue
 	case seedValue == 0:
-		conf.Seed = time.Now().UnixNano()
+		conf.Seed, conf.HashSeed = time.Now().UnixNano(), 0
+	case seedValue == conf.Seed:
+		// a negative seed from the definition file is kept as is
+		conf.HashSeed = seedValue
 	}
 }

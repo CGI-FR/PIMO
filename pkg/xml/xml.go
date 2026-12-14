@@ -38,11 +38,11 @@ type MaskEngine struct {
 }
 
 // NewMask return a MaskEngine from xPath name, injectParent and Masking config
-func NewMask(xPath, injectParent string, caches map[string]model.Cache, fns template.FuncMap, seed int64, subMasking ...model.Masking) (MaskEngine, error) {
+func NewMask(xPath, injectParent string, caches map[string]model.Cache, fns template.FuncMap, seed, hashSeed int64, subMasking ...model.Masking) (MaskEngine, error) {
 	var definition model.Definition
 	var err error
 
-	definition = model.Definition{Seed: seed + 1, Masking: subMasking}
+	definition = model.Definition{Seed: seed + 1, HashSeed: hashSeed, Masking: subMasking}
 	pipeline := model.NewPipeline(nil)
 	pipeline, _, err = model.BuildPipeline(pipeline, definition, caches, fns, "", "")
 	return MaskEngine{xPath, injectParent, pipeline}, err
@@ -101,7 +101,7 @@ func Factory(conf model.MaskFactoryConfiguration) (model.MaskEngine, bool, error
 		h := fnv.New64a()
 		h.Write([]byte(conf.Masking.Selector.Jsonpath))
 		conf.Seed += int64(h.Sum64()) //nolint:gosec
-		mask, err := NewMask(conf.Masking.Mask.XML.XPath, conf.Masking.Mask.XML.InjectParent, conf.Cache, conf.Functions, conf.Seed, conf.Masking.Mask.XML.Masking...)
+		mask, err := NewMask(conf.Masking.Mask.XML.XPath, conf.Masking.Mask.XML.InjectParent, conf.Cache, conf.Functions, conf.Seed, conf.HashSeed, conf.Masking.Mask.XML.Masking...)
 		if err != nil {
 			log.Err(err).Msg("Error during factoring XML mask")
 			return mask, true, err

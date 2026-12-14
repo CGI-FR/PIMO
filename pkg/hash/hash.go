@@ -22,6 +22,7 @@ import (
 	"crypto/sha256"
 	"encoding/binary"
 	"fmt"
+	"hash/fnv"
 
 	"github.com/cgi-fr/pimo/pkg/model"
 	"github.com/cgi-fr/pimo/pkg/uri"
@@ -41,6 +42,7 @@ func NewMask(list []model.Entry) MaskEngine {
 }
 
 // Index selects a reproducible position using the global or record-specific seed as the key.
+// Without a seed (0), it keeps the unkeyed FNV-1a selection of PIMO 1.x.
 func Index(value model.Entry, size int, seed int64, seeder model.Seeder, context ...model.Dictionary) (int, error) {
 	if size <= 0 {
 		return 0, fmt.Errorf("cannot hash into an empty list")
@@ -54,9 +56,15 @@ func Index(value model.Entry, size int, seed int64, seeder model.Seeder, context
 			seed = local
 		}
 	}
+	data := []byte(fmt.Sprint(value))
+	if seed == 0 {
+		h := fnv.New32a()
+		h.Write(data)
+		return int(uint64(h.Sum32()) % uint64(size)), nil //nolint:gosec // The index is less than size.
+	}
 	key := binary.LittleEndian.AppendUint64(nil, uint64(seed)) //nolint:gosec // Preserve all seed bits.
 	mac := hmac.New(sha256.New, key)
-	mac.Write([]byte(fmt.Sprint(value)))
+	mac.Write(data)
 	return int(binary.LittleEndian.Uint64(mac.Sum(nil)) % uint64(size)), nil //nolint:gosec // The index is less than size.
 }
 
@@ -88,7 +96,7 @@ func Factory(conf model.MaskFactoryConfiguration) (model.MaskEngine, bool, error
 	} else if len(choices) == 0 {
 		return nil, false, nil
 	}
-	return MaskEngine{List: choices, seed: conf.Seed, seeder: model.NewSeeder(conf.Masking.Seed.Field, conf.Seed)}, true, nil
+	return MaskEngine{List: choices, seed: conf.HashSeed, seeder: model.NewSeeder(conf.Masking.Seed.Field, conf.HashSeed)}, true, nil
 }
 
 func Func(seed int64, seedField string) interface{} {

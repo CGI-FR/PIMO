@@ -137,7 +137,7 @@ func Factory(conf model.MaskFactoryConfiguration) (model.MaskEngine, bool, error
 		}
 		var onError *template.Engine
 		if conf.Masking.Mask.FF1.OnError != nil {
-			if temp, err := template.NewEngine(*conf.Masking.Mask.FF1.OnError, conf.Functions, conf.Seed, conf.Masking.Seed.Field); err != nil {
+			if temp, err := template.NewEngine(*conf.Masking.Mask.FF1.OnError, conf.Functions, conf.Seed, conf.HashSeed, conf.Masking.Seed.Field); err != nil {
 				return nil, true, err
 			} else {
 				onError = temp
@@ -172,12 +172,12 @@ func FuncV2(seed int64, seedField string) interface{} {
 	}
 }
 
-func FuncV3(seed int64, seedField string) interface{} {
+func FuncV3(seed, hashSeed int64, seedField string) interface{} {
 	return func(key string, tweak string, domain string, preserve string, decrypt bool, onErrorTemplate string, input model.Entry) (model.Entry, error) {
 		context := model.NewDictionary().With("tweak", tweak).Pack()
 		var onError *template.Engine
 		if len(onErrorTemplate) > 0 {
-			if temp, err := template.NewEngine(onErrorTemplate, tmpl.FuncMap{}, seed, seedField); err != nil {
+			if temp, err := template.NewEngine(onErrorTemplate, tmpl.FuncMap{}, seed, hashSeed, seedField); err != nil {
 				return nil, err
 			} else {
 				onError = temp

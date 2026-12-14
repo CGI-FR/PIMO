@@ -39,14 +39,25 @@ func TestMaskingShouldReplaceSensitiveValueByHashing(t *testing.T) {
 }
 
 func TestFactoryShouldCreateAMask(t *testing.T) {
-	maskingConfig := model.Masking{Mask: model.MaskType{Hash: []model.Entry{"Mickael", "Benjamin", "Michel"}}}
-	factoryConfig := model.MaskFactoryConfiguration{Masking: maskingConfig, Seed: 42}
-	config, present, err := Factory(factoryConfig)
-	require.NoError(t, err)
-	require.True(t, present)
-	result, err := config.Mask("1")
-	require.NoError(t, err)
-	assert.Equal(t, "Mickael", result)
+	for _, tc := range []struct {
+		name     string
+		hashSeed int64
+		want     model.Entry
+	}{
+		{"legacy without seed", 0, "Benjamin"},
+		{"keyed with seed", 42, "Mickael"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			maskingConfig := model.Masking{Mask: model.MaskType{Hash: []model.Entry{"Mickael", "Benjamin", "Michel"}}}
+			factoryConfig := model.MaskFactoryConfiguration{Masking: maskingConfig, Seed: 1234, HashSeed: tc.hashSeed}
+			config, present, err := Factory(factoryConfig)
+			require.NoError(t, err)
+			require.True(t, present)
+			result, err := config.Mask("1")
+			require.NoError(t, err)
+			assert.Equal(t, tc.want, result)
+		})
+	}
 }
 
 func TestIndexUsesGlobalAndRecordSeed(t *testing.T) {
@@ -55,11 +66,13 @@ func TestIndexUsesGlobalAndRecordSeed(t *testing.T) {
 		field string
 		want  int
 	}{
+		{0, "", 23},
 		{42, "", 56},
 		{2, "", 32},
 		{42, "north", 12},
 		{42, "south", 45},
 		{2, "north", 45},
+		{0, "north", 27},
 	} {
 		record := model.NewDictionary()
 		if tc.field != "" {

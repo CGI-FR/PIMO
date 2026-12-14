@@ -141,7 +141,7 @@ The following types of masks can be used :
   * [`range`](#range) is to mask a integer value by a range of value (e.g. replace `5` by `[0,10]`).
   * [`duration`](#duration) is to mask a date by adding or removing a certain number of days.
 * Re-identification and coherence preservation
-  * [`hash`](#hash) selects a value from a list, reproducibly for a given input and seed.
+  * [`hash`](#hash) selects a value from a list, the same way every time for a given input (and seed, if any).
   * [`hashInUri`](#hashinuri) uses the same selection rule with an external list.
   * [`hashInCSV`](#hashincsv) uses the same selection rule to select a CSV row.
   * [`fromCache`](#fromcache) is a mask to obtain a value from a cache.
@@ -407,11 +407,16 @@ This example will mask the `surname` field of the input jsonlines with a random 
         - "Sapphire City"
 ```
 
-This example replaces `town` with a value from the list. `hash`, `hashInUri` and `hashInCSV` select an entry using HMAC-SHA256 keyed by the seed. Their template equivalents (`MaskHash`, `MaskHashInUri` and `MaskHashInCSV`) use the same seed rules.
+This example replaces `town` with a value from the list. The original value selects the entry, so identical inputs always get the same output. `hashInUri`, `hashInCSV` and the template functions `MaskHash`, `MaskHashInUri` and `MaskHashInCSV` follow the same rules:
 
-To reproduce a mapping across runs, keep the choices in the same order and set the same positive `seed` in the configuration or pass `--seed` on the command line (which takes precedence). Without an explicit seed, PIMO uses a time-based seed: identical inputs still match within a run, but mappings can change between runs. A mask's `seed.field` also incorporates the selected field from the current record; if the field is missing, only the global seed is used.
+* **Without a seed** (no `seed` in the configuration, no `--seed` flag, or a seed of `0`), the entry is selected with an unkeyed FNV-1a hash, as in PIMO 1.x: the mapping is the same on every run and identical to PIMO v1.32.x and earlier.
+* **With a seed** (`seed` in the configuration, or `--seed` on the command line, which takes precedence), the entry is selected with HMAC-SHA256 keyed by the seed: the mapping is the same on every run using that seed, and changes with the seed.
+* A mask's `seed.field` keys the selection with the selected field of the current record (combined with the global seed, if any), even without a global seed. If the field is missing, the rules above apply.
+* Masks in nested pipelines (`pipe`, `apply`, `xml`, `segment`, `partition`) use the seed of the parent pipeline, so a value is masked the same way at every level. A `seed` declared in a definition file loaded by `pipe` or `apply` is added to it.
 
-**Compatibility and privacy:** Outputs differ from PIMO v1.32.1 and earlier, which ignored the seed. If datasets must still join on a pseudonym, regenerate them together. Different inputs or seeds can select the same entry, especially with short lists. A time-based, small or disclosed seed is not a strong secret; do not rely on it to protect enumerable identifiers from re-identification.
+To reproduce a mapping, also keep the choices in the same order.
+
+**Compatibility and privacy:** With a seed or `seed.field`, outputs differ from PIMO v1.32.x and earlier, which ignored the seed. If datasets must still join on a pseudonym, regenerate them together. Different inputs or seeds can select the same entry, especially with short lists. Without a seed, anyone who knows the choices can recompute the mapping; a small or disclosed seed is not a strong secret either. Do not rely on these masks alone to protect enumerable identifiers from re-identification.
 
 [Return to list of masks](#possible-masks)
 

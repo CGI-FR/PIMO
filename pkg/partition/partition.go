@@ -23,10 +23,11 @@ type Partition struct {
 	exec model.Pipeline
 }
 
-func buildDefinition(masks []model.MaskType, globalSeed int64) model.Definition {
+func buildDefinition(masks []model.MaskType, globalSeed, hashSeed int64) model.Definition {
 	definition := model.Definition{
 		Version:   "1",
 		Seed:      globalSeed,
+		HashSeed:  hashSeed,
 		Functions: nil,
 		Masking:   []model.Masking{},
 		Caches:    nil,
@@ -43,12 +44,12 @@ func buildDefinition(masks []model.MaskType, globalSeed int64) model.Definition 
 }
 
 // NewMask return a MaskEngine from a value
-func NewMask(partitions []model.PartitionType, caches map[string]model.Cache, fns tmpl.FuncMap, seed int64, seeder model.Seeder, seedField string) (MaskEngine, error) {
+func NewMask(partitions []model.PartitionType, caches map[string]model.Cache, fns tmpl.FuncMap, seed, hashSeed int64, seeder model.Seeder, seedField string) (MaskEngine, error) {
 	parts := []Partition{}
 
 	// Build partitions pipelines
 	for _, partition := range partitions {
-		template, err := template.NewEngine(partition.When, fns, seed, seedField)
+		template, err := template.NewEngine(partition.When, fns, seed, hashSeed, seedField)
 		if err != nil {
 			return MaskEngine{}, err
 		}
@@ -57,7 +58,7 @@ func NewMask(partitions []model.PartitionType, caches map[string]model.Cache, fn
 			template = nil
 		}
 
-		definition := buildDefinition(partition.Then, seed)
+		definition := buildDefinition(partition.Then, seed, hashSeed)
 		pipeline := model.NewPipeline(nil)
 		pipeline, _, err = model.BuildPipeline(pipeline, definition, caches, fns, "", "")
 		if err != nil {
@@ -132,7 +133,7 @@ func Factory(conf model.MaskFactoryConfiguration) (model.MaskEngine, bool, error
 		h := fnv.New64a()
 		h.Write([]byte(conf.Masking.Selector.Jsonpath))
 		conf.Seed += int64(h.Sum64()) //nolint:gosec
-		mask, err := NewMask(conf.Masking.Mask.Partition, conf.Cache, conf.Functions, conf.Seed, seeder, conf.Masking.Seed.Field)
+		mask, err := NewMask(conf.Masking.Mask.Partition, conf.Cache, conf.Functions, conf.Seed, conf.HashSeed, seeder, conf.Masking.Seed.Field)
 		if err != nil {
 			return mask, true, err
 		}

@@ -34,8 +34,8 @@ import (
 
 // MaskEngine selects a CSV row by hashing the input.
 type MaskEngine struct {
-	seed            int64
-	seeder          model.Seeder
+	hashSeed        int64
+	hashSeeder      model.Seeder
 	template        *template.Template
 	header          bool
 	sep             rune
@@ -46,8 +46,8 @@ type MaskEngine struct {
 	identifierGen   sha3.MaskEngine
 }
 
-// NewMask create a MaskRandomChoiceInCSV with a seed
-func NewMask(conf model.ChoiceInCSVType, seed int64, seeder model.Seeder) (MaskEngine, error) {
+// NewMask creates a hashInCSV mask; the row selection uses hashSeed, the identifier uses seed.
+func NewMask(conf model.ChoiceInCSVType, seed int64, seeder model.Seeder, hashSeed int64, hashSeeder model.Seeder) (MaskEngine, error) {
 	template, err := template.New("template-randomInCsv").Parse(conf.URI)
 	if err != nil {
 		return MaskEngine{}, err
@@ -62,8 +62,8 @@ func NewMask(conf model.ChoiceInCSVType, seed int64, seeder model.Seeder) (MaskE
 	}
 	genIdentifier, err := sha3.NewMask(conf.Identifier.Length, conf.Identifier.Resistance, conf.Identifier.Domain, conf.Identifier.MaxStrLen, seed, seeder)
 	return MaskEngine{
-		seed:            seed,
-		seeder:          seeder,
+		hashSeed:        hashSeed,
+		hashSeeder:      hashSeeder,
 		template:        template,
 		header:          conf.Header,
 		sep:             sep,
@@ -105,7 +105,7 @@ func (mrl MaskEngine) Mask(e model.Entry, context ...model.Dictionary) (model.En
 		log.Warn().Msg("empty CSV ressource")
 		return nil, fmt.Errorf("cannot mask with hashInCSV from empty CSV")
 	}
-	index, err := hash.Index(e, records.Len()-start, mrl.seed, mrl.seeder, context...)
+	index, err := hash.Index(e, records.Len()-start, mrl.hashSeed, mrl.hashSeeder, context...)
 	if err != nil {
 		return nil, err
 	}
@@ -147,7 +147,8 @@ func (mrl MaskEngine) GenIdentifierIfNeeded(obj model.Dictionary, e model.Entry,
 func Factory(conf model.MaskFactoryConfiguration) (model.MaskEngine, bool, error) {
 	if len(conf.Masking.Mask.HashInCSV.URI) != 0 {
 		seeder := model.NewSeeder(conf.Masking.Seed.Field, conf.Seed)
-		mask, err := NewMask(conf.Masking.Mask.HashInCSV, conf.Seed, seeder)
+		hashSeeder := model.NewSeeder(conf.Masking.Seed.Field, conf.HashSeed)
+		mask, err := NewMask(conf.Masking.Mask.HashInCSV, conf.Seed, seeder, conf.HashSeed, hashSeeder)
 		return mask, true, err
 	}
 	return nil, false, nil
@@ -155,7 +156,7 @@ func Factory(conf model.MaskFactoryConfiguration) (model.MaskEngine, bool, error
 
 func Func(seed int64, seedField string) interface{} {
 	return func(uri string, header bool, sep string, comment string, fieldsPerRecord int, trimSpaces bool) (model.Entry, error) {
-		mask, err := NewMask(model.ChoiceInCSVType{URI: uri, Header: header, Separator: sep, Comment: comment, FieldsPerRecord: fieldsPerRecord, TrimSpace: trimSpaces}, seed, nil)
+		mask, err := NewMask(model.ChoiceInCSVType{URI: uri, Header: header, Separator: sep, Comment: comment, FieldsPerRecord: fieldsPerRecord, TrimSpace: trimSpaces}, seed, nil, seed, nil)
 		if err != nil {
 			return "", err
 		}

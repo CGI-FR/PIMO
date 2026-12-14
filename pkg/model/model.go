@@ -67,8 +67,10 @@ func (fme FunctionMaskContextEngine) MaskContext(e Dictionary, key string, conte
 }
 
 type MaskFactoryConfiguration struct {
-	Masking   Masking
-	Seed      int64
+	Masking Masking
+	Seed    int64
+	// HashSeed is the configured seed, 0 when PIMO generated Seed from the clock.
+	HashSeed  int64
 	Cache     map[string]Cache
 	Functions tmpl.FuncMap
 }
@@ -271,9 +273,9 @@ type MaskType struct {
 	RandomInt         RandIntType          `yaml:"randomInt,omitempty" json:"randomInt,omitempty" jsonschema:"oneof_required=RandomInt,title=Random Integer Mask" jsonschema_description:"Replace the input value with a value chosen randomly from an integer range"`
 	WeightedChoice    []WeightedChoiceType `yaml:"weightedChoice,omitempty" json:"weightedChoice,omitempty" jsonschema:"oneof_required=WeightedChoice,title=Weighted Choice Mask" jsonschema_description:"Replace the input value with a value chosen randomly from a constant list, each value is given a weight (higher weight value has higher chance to be selected)"`
 	Regex             string               `yaml:"regex,omitempty" json:"regex,omitempty" jsonschema:"oneof_required=Regex,title=Regex Mask" jsonschema_description:"Replace the input value with a random generated value that match the given regular expression"`
-	Hash              []Entry              `yaml:"hash,omitempty" json:"hash,omitempty" jsonschema:"oneof_required=Hash,title=Hash Mask" jsonschema_description:"Select a value from a constant list using a hash of the input keyed by the seed"`
-	HashInURI         string               `yaml:"hashInUri,omitempty" json:"hashInUri,omitempty" jsonschema:"oneof_required=HashInURI,title=Hash in URI Mask" jsonschema_description:"Select a value from an external resource (1 line = 1 value) using a hash of the input keyed by the seed"`
-	HashInCSV         ChoiceInCSVType      `yaml:"hashInCSV,omitempty" json:"hashInCSV,omitempty" jsonschema:"oneof_required=HashInCSV,title=Hash in CSV" jsonschema_description:"Select a record from an external CSV resource using a hash of the input keyed by the seed"`
+	Hash              []Entry              `yaml:"hash,omitempty" json:"hash,omitempty" jsonschema:"oneof_required=Hash,title=Hash Mask" jsonschema_description:"Select a value from a constant list using a hash of the input, keyed by the seed when one is configured"`
+	HashInURI         string               `yaml:"hashInUri,omitempty" json:"hashInUri,omitempty" jsonschema:"oneof_required=HashInURI,title=Hash in URI Mask" jsonschema_description:"Select a value from an external resource (1 line = 1 value) using a hash of the input, keyed by the seed when one is configured"`
+	HashInCSV         ChoiceInCSVType      `yaml:"hashInCSV,omitempty" json:"hashInCSV,omitempty" jsonschema:"oneof_required=HashInCSV,title=Hash in CSV" jsonschema_description:"Select a record from an external CSV resource using a hash of the input, keyed by the seed when one is configured"`
 	RandDate          RandDateType         `yaml:"randDate,omitempty" json:"randDate,omitempty" jsonschema:"oneof_required=RandDate,title=Random Date Mask" jsonschema_description:"Replace the input value with a value chosen randomly from an date range"`
 	Incremental       IncrementalType      `yaml:"incremental,omitempty" json:"incremental,omitempty" jsonschema:"oneof_required=Incremental,title=Incremental Mask" jsonschema_description:"Replace the input value with an incrementing integer sequence"`
 	Replacement       string               `yaml:"replacement,omitempty" json:"replacement,omitempty" jsonschema:"oneof_required=Replacement,title=Replacement Mask" jsonschema_description:"Replace the input value with the value of another field"`
@@ -340,6 +342,7 @@ type Param struct {
 type Definition struct {
 	Version   string                     `yaml:"version" json:"version" jsonschema_description:"Version of the pipeline definition, use the value 1"`
 	Seed      int64                      `yaml:"seed,omitempty" json:"seed,omitempty" jsonschema_description:"Initialize the Pseaudo-Random-Generator with the given value"`
+	HashSeed  int64                      `yaml:"-" json:"-"`
 	Functions map[string]Function        `yaml:"functions,omitempty" json:"functions,omitempty" jsonschema_description:"Declare functions to be used in the masking"`
 	Masking   []Masking                  `yaml:"masking" json:"masking" jsonschema_description:"Masking pipeline definition"`
 	Caches    map[string]CacheDefinition `yaml:"caches,omitempty" json:"caches,omitempty" jsonschema_description:"Declare in-memory caches"`
@@ -395,7 +398,7 @@ func NewSourceFromSlice(dictionaries []Dictionary) Source {
 }
 
 func NewRepeaterUntilProcess(source *TempSource, text, mode string, skipLogFile string) (Processor, error) {
-	eng, err := template.NewEngine(text, tmpl.FuncMap{}, 0, "")
+	eng, err := template.NewEngine(text, tmpl.FuncMap{}, 0, 0, "")
 	var errlogger *MsgLogger
 	if len(skipLogFile) > 0 {
 		errlogger = NewMsgLogger(skipLogFile)
@@ -722,7 +725,7 @@ func NewSeeder(sourceField string, seed int64) Seeder {
 // BindTemplate resolves seed.field against the packed record, independently of the template's dot.
 func (d Dictionary) BindTemplate(engine *template.Engine) (*tmpl.Template, error) {
 	if engine.SeedField != "" {
-		seed, ok, err := NewSeeder(engine.SeedField, engine.Seed)(d)
+		seed, ok, err := NewSeeder(engine.SeedField, engine.HashSeed)(d)
 		if err != nil {
 			return nil, err
 		}

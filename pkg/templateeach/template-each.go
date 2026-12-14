@@ -35,11 +35,11 @@ type MaskEngine struct {
 
 // NewMask create a MaskEngine
 func NewMask(text string, itemName string, indexName string, funcMap tmpl.FuncMap) (MaskEngine, error) {
-	return newMask(text, itemName, indexName, funcMap, 0, "")
+	return newMask(text, itemName, indexName, funcMap, 0, 0, "")
 }
 
-func newMask(text, itemName, indexName string, funcMap tmpl.FuncMap, seed int64, seedField string) (MaskEngine, error) {
-	temp, err := template.NewEngine(text, funcMap, seed, seedField)
+func newMask(text, itemName, indexName string, funcMap tmpl.FuncMap, seed, hashSeed int64, seedField string) (MaskEngine, error) {
+	temp, err := template.NewEngine(text, funcMap, seed, hashSeed, seedField)
 	if len(itemName) == 0 {
 		itemName = "it"
 	}
@@ -101,7 +101,7 @@ func (tmpl MaskEngine) MaskContext(context model.Dictionary, key string, context
 func Factory(conf model.MaskFactoryConfiguration) (model.MaskContextEngine, bool, error) {
 	if len(conf.Masking.Mask.TemplateEach.Template) != 0 {
 		settings := conf.Masking.Mask.TemplateEach
-		mask, err := newMask(settings.Template, settings.Item, settings.Index, conf.Functions, conf.Seed, conf.Masking.Seed.Field)
+		mask, err := newMask(settings.Template, settings.Item, settings.Index, conf.Functions, conf.Seed, conf.HashSeed, conf.Masking.Seed.Field)
 		if err != nil {
 			return nil, false, err
 		}

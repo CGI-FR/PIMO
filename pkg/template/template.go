@@ -20,6 +20,7 @@ func InjectSeededFuncGenerator(name string, f interface{}) {
 
 type recordSeededFunc func(int64, string) interface{}
 
+// InjectRecordSeededFuncGenerator registers a hash function, which receives the hash seed and is rebound for each record with seed.field.
 func InjectRecordSeededFuncGenerator(name string, f func(int64, string) interface{}) {
 	seededFuncs[name] = recordSeededFunc(f)
 }
@@ -27,7 +28,7 @@ func InjectRecordSeededFuncGenerator(name string, f func(int64, string) interfac
 // Engine is a template engine
 type Engine struct {
 	*template.Template
-	Seed        int64
+	HashSeed    int64
 	SeedField   string
 	recordFuncs map[string]recordSeededFunc
 }
@@ -54,19 +55,22 @@ func rmAcc(s string) string {
 	return result
 }
 
-// NewEngine create a template Engine
-func NewEngine(text string, funcMap template.FuncMap, seed int64, seedField string) (*Engine, error) {
+// NewEngine create a template Engine; hashSeed is the configured seed used by hash functions (0 when not configured)
+func NewEngine(text string, funcMap template.FuncMap, seed, hashSeed int64, seedField string) (*Engine, error) {
 	funcMap["ToUpper"] = strings.ToUpper
 	funcMap["ToLower"] = strings.ToLower
 	funcMap["NoAccent"] = rmAcc
 
-	engine := &Engine{Seed: seed}
+	engine := &Engine{HashSeed: hashSeed}
 	for k, v := range seededFuncs {
 		switch f := v.(type) {
 		case func(int64, string) interface{}:
 			funcMap[k] = f(seed, seedField)
+		case func(int64, int64, string) interface{}:
+			// functions building nested templates also need the hash seed
+			funcMap[k] = f(seed, hashSeed, seedField)
 		case recordSeededFunc:
-			funcMap[k] = f(seed, seedField)
+			funcMap[k] = f(hashSeed, seedField)
 			// A referenced function's name must occur in the template source.
 			if seedField != "" && strings.Contains(text, k) {
 				engine.SeedField = seedField

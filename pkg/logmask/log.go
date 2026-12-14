@@ -17,12 +17,12 @@ type MaskEngine struct {
 }
 
 // NewMask return a MaskEngine from a value
-func NewMask(message, level string, caches map[string]model.Cache, fns tmpl.FuncMap, seed int64, seeder model.Seeder, seedField string) (MaskEngine, error) {
+func NewMask(message, level string, caches map[string]model.Cache, fns tmpl.FuncMap, seed, hashSeed int64, seeder model.Seeder, seedField string) (MaskEngine, error) {
 	var tmp *template.Engine
 	var err error
 
 	if message != "" {
-		tmp, err = template.NewEngine(message, fns, seed, seedField)
+		tmp, err = template.NewEngine(message, fns, seed, hashSeed, seedField)
 		if err != nil {
 			return MaskEngine{}, err
 		}
@@ -74,7 +74,7 @@ func Factory(conf model.MaskFactoryConfiguration) (model.MaskEngine, bool, error
 		h := fnv.New64a()
 		h.Write([]byte(conf.Masking.Selector.Jsonpath))
 		conf.Seed += int64(h.Sum64()) //nolint:gosec
-		mask, err := NewMask(conf.Masking.Mask.Log.Message, conf.Masking.Mask.Log.Level, conf.Cache, conf.Functions, conf.Seed, seeder, conf.Masking.Seed.Field)
+		mask, err := NewMask(conf.Masking.Mask.Log.Message, conf.Masking.Mask.Log.Level, conf.Cache, conf.Functions, conf.Seed, conf.HashSeed, seeder, conf.Masking.Seed.Field)
 		if err != nil {
 			return mask, true, err
 		}
