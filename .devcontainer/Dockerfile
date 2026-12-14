@@ -1,4 +1,4 @@
-FROM adrienaury/go-devcontainer:v6.0
+FROM adrienaury/go-devcontainer:v9.2
 
 USER root
 
