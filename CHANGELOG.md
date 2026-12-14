@@ -14,6 +14,10 @@ Types of changes
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities.
 
+## [2.0.0]
+
+- `Changed` `hash`, `hashInUri`, `hashInCSV` and their template functions to use HMAC-SHA256 keyed with the effective PIMO seed instead of unkeyed FNV-1a. This changes pseudonyms for existing inputs and configurations; without an explicit seed, mappings may also change between runs. Because these outputs are often used to join datasets, this breaks compatibility with previous releases and warrants a major version. To preserve joins across runs, regenerate related datasets with the same explicit seed and the same ordered choices.
+
 ## [1.32.0]
 
 - `Added` spanish names and surnames to maskingdata
