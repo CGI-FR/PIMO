@@ -31,7 +31,7 @@ type MaskEngine struct {
 }
 
 // NewMask return a MaskEngine from a value
-func NewMask(seed int64, caches map[string]model.Cache, fns template.FuncMap, uri string) (MaskEngine, error) {
+func NewMask(seed, hashSeed int64, caches map[string]model.Cache, fns template.FuncMap, uri string) (MaskEngine, error) {
 	var definition model.Definition
 	var err error
 
@@ -42,6 +42,7 @@ func NewMask(seed int64, caches map[string]model.Cache, fns template.FuncMap, ur
 		}
 		// merge the current seed with the seed provided by configuration on the pipe
 		definition.Seed += seed
+		definition.HashSeed += hashSeed
 	}
 
 	pipeline := model.NewPipeline(nil)
@@ -78,7 +79,7 @@ func Factory(conf model.MaskFactoryConfiguration) (model.MaskEngine, bool, error
 		h := fnv.New64a()
 		h.Write([]byte(conf.Masking.Selector.Jsonpath))
 		conf.Seed += int64(h.Sum64()) //nolint:gosec
-		mask, err := NewMask(conf.Seed, conf.Cache, conf.Functions, conf.Masking.Mask.Apply.URI)
+		mask, err := NewMask(conf.Seed, conf.HashSeed, conf.Cache, conf.Functions, conf.Masking.Mask.Apply.URI)
 		if err != nil {
 			return mask, true, err
 		}

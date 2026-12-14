@@ -100,7 +100,7 @@ testcases:
       echo -e '{"person":1}\n{"person":2}\n{"person":3}\n{"person":2}\n{"person":1}\n{"person":3}' | pimo | head -c -1 | tr '\n' ' '
     assertions:
     - result.code ShouldEqual 0
-    - result.systemout ShouldEqual {"person":"Gérard"} {"person":"Wilfried"} {"person":"Patricia"} {"person":"Wilfried"} {"person":"Gérard"} {"person":"Patricia"}
+    - result.systemout ShouldEqual {"person":"Patricia"} {"person":"Gérard"} {"person":"Geoffroy"} {"person":"Gérard"} {"person":"Patricia"} {"person":"Geoffroy"}
     - result.systemerr ShouldBeEmpty
 
 - name: hash csv with different separator
@@ -191,7 +191,7 @@ testcases:
       echo '{"person": null}' | pimo
     assertions:
     - result.code ShouldEqual 0
-    - result.systemout ShouldEqual {"person":{"0":"Gérard","1":"Perez"}}
+    - result.systemout ShouldEqual {"person":{"0":"Anissa","1":"anissa.mercier@yopmail.fr"}}
     - result.systemerr ShouldBeEmpty
 
 - name: hash in CSV expect exactly 4 fields and error

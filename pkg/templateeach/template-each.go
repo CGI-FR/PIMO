@@ -19,39 +19,27 @@ package templateeach
 
 import (
 	"bytes"
-	"strings"
-	"text/template"
-	"unicode"
+	tmpl "text/template"
 
-	sprig "github.com/Masterminds/sprig/v3"
 	"github.com/cgi-fr/pimo/pkg/model"
+	"github.com/cgi-fr/pimo/pkg/template"
 	"github.com/rs/zerolog/log"
-	"golang.org/x/text/runes"
-	"golang.org/x/text/transform"
-	"golang.org/x/text/unicode/norm"
 )
 
 // MaskEngine is to mask a value thanks to a template
 type MaskEngine struct {
-	template  *template.Template
+	template  *template.Engine
 	itemName  string
 	indexName string
 }
 
-// rmAcc removes accents from string
-// Function derived from: http://blog.golang.org/normalization
-func rmAcc(s string) string {
-	t := transform.Chain(norm.NFD, runes.Remove(runes.In(unicode.Mn)), norm.NFC)
-	result, _, _ := transform.String(t, s)
-	return result
+// NewMask create a MaskEngine
+func NewMask(text string, itemName string, indexName string, funcMap tmpl.FuncMap) (MaskEngine, error) {
+	return newMask(text, itemName, indexName, funcMap, 0, 0, "")
 }
 
-// NewMask create a MaskEngine
-func NewMask(text string, itemName string, indexName string, funcMap template.FuncMap) (MaskEngine, error) {
-	funcMap["ToUpper"] = strings.ToUpper
-	funcMap["ToLower"] = strings.ToLower
-	funcMap["NoAccent"] = rmAcc
-	temp, err := template.New("template-each").Funcs(sprig.TxtFuncMap()).Funcs(funcMap).Parse(text)
+func newMask(text, itemName, indexName string, funcMap tmpl.FuncMap, seed, hashSeed int64, seedField string) (MaskEngine, error) {
+	temp, err := template.NewEngine(text, funcMap, seed, hashSeed, seedField)
 	if len(itemName) == 0 {
 		itemName = "it"
 	}
@@ -77,6 +65,10 @@ func (tmpl MaskEngine) MaskContext(context model.Dictionary, key string, context
 		switch typedVal := model.CleanTypes(value).(type) {
 		case []model.Entry:
 			result := []model.Entry{}
+			t, err := contexts[0].BindTemplate(tmpl.template)
+			if err != nil {
+				return copy, err
+			}
 
 			for idx, item := range typedVal {
 				tmplctx[tmpl.itemName] = item
@@ -85,7 +77,7 @@ func (tmpl MaskEngine) MaskContext(context model.Dictionary, key string, context
 				}
 
 				var output bytes.Buffer
-				if err := tmpl.template.Execute(&output, tmplctx); err != nil {
+				if err := t.Execute(&output, tmplctx); err != nil {
 					return copy, err
 				}
 
@@ -108,7 +100,8 @@ func (tmpl MaskEngine) MaskContext(context model.Dictionary, key string, context
 // Factory create a mask from a yaml config
 func Factory(conf model.MaskFactoryConfiguration) (model.MaskContextEngine, bool, error) {
 	if len(conf.Masking.Mask.TemplateEach.Template) != 0 {
-		mask, err := NewMask(conf.Masking.Mask.TemplateEach.Template, conf.Masking.Mask.TemplateEach.Item, conf.Masking.Mask.TemplateEach.Index, conf.Functions)
+		settings := conf.Masking.Mask.TemplateEach
+		mask, err := newMask(settings.Template, settings.Item, settings.Index, conf.Functions, conf.Seed, conf.HashSeed, conf.Masking.Seed.Field)
 		if err != nil {
 			return nil, false, err
 		}

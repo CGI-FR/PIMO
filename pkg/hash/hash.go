@@ -18,6 +18,9 @@
 package hash
 
 import (
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/binary"
 	"fmt"
 	"hash/fnv"
 
@@ -28,13 +31,41 @@ import (
 
 // MaskEngine is a list of masking value for hash masking
 type MaskEngine struct {
-	List []model.Entry
+	List   []model.Entry
+	seed   int64
+	seeder model.Seeder
 }
 
-// NewMaskSeeded create a MaskRandomList with a seed
+// NewMask creates a hash mask with seed zero.
 func NewMask(list []model.Entry) MaskEngine {
-	// nolint: gosec
-	return MaskEngine{model.CleanTypes(list).([]model.Entry)}
+	return MaskEngine{List: model.CleanTypes(list).([]model.Entry)}
+}
+
+// Index selects a reproducible position using the global or record-specific seed as the key.
+// Without a seed (0), it keeps the unkeyed FNV-1a selection of PIMO 1.x.
+func Index(value model.Entry, size int, seed int64, seeder model.Seeder, context ...model.Dictionary) (int, error) {
+	if size <= 0 {
+		return 0, fmt.Errorf("cannot hash into an empty list")
+	}
+	if seeder != nil && len(context) > 0 {
+		local, ok, err := seeder(context[0])
+		if err != nil {
+			return 0, err
+		}
+		if ok {
+			seed = local
+		}
+	}
+	data := []byte(fmt.Sprint(value))
+	if seed == 0 {
+		h := fnv.New32a()
+		h.Write(data)
+		return int(uint64(h.Sum32()) % uint64(size)), nil //nolint:gosec // The index is less than size.
+	}
+	key := binary.LittleEndian.AppendUint64(nil, uint64(seed)) //nolint:gosec // Preserve all seed bits.
+	mac := hmac.New(sha256.New, key)
+	mac.Write(data)
+	return int(binary.LittleEndian.Uint64(mac.Sum(nil)) % uint64(size)), nil //nolint:gosec // The index is less than size.
 }
 
 // Mask choose a mask value by hash
@@ -43,9 +74,11 @@ func (hm MaskEngine) Mask(e model.Entry, context ...model.Dictionary) (model.Ent
 	if e == nil {
 		return e, nil
 	}
-	h := fnv.New32a()
-	_, err := h.Write([]byte(e.(string)))
-	return hm.List[int(h.Sum32())%len(hm.List)], err
+	index, err := Index(e, len(hm.List), hm.seed, hm.seeder, context...)
+	if err != nil {
+		return nil, err
+	}
+	return hm.List[index], nil
 }
 
 // Create a mask from a configuration
@@ -53,16 +86,17 @@ func Factory(conf model.MaskFactoryConfiguration) (model.MaskEngine, bool, error
 	if len(conf.Masking.Mask.Hash) != 0 && len(conf.Masking.Mask.HashInURI) != 0 {
 		return nil, false, fmt.Errorf("2 different hash choices")
 	}
-	if len(conf.Masking.Mask.Hash) != 0 {
-		var maskHash MaskEngine
-		maskHash.List = append(maskHash.List, conf.Masking.Mask.Hash...)
-		return maskHash, true, nil
-	}
+	choices := conf.Masking.Mask.Hash
 	if len(conf.Masking.Mask.HashInURI) != 0 {
 		list, err := uri.Read(conf.Masking.Mask.HashInURI)
-		return MaskEngine{list.Collect()}, true, err
+		if err != nil {
+			return nil, true, err
+		}
+		choices = list.Collect()
+	} else if len(choices) == 0 {
+		return nil, false, nil
 	}
-	return nil, false, nil
+	return MaskEngine{List: choices, seed: conf.HashSeed, seeder: model.NewSeeder(conf.Masking.Seed.Field, conf.HashSeed)}, true, nil
 }
 
 func Func(seed int64, seedField string) interface{} {
@@ -72,6 +106,7 @@ func Func(seed int64, seedField string) interface{} {
 			choices[i] = c
 		}
 		mask := NewMask(choices)
+		mask.seed = seed
 		return mask.Mask(input)
 	}
 }
@@ -84,6 +119,7 @@ func FuncInUri(seed int64, seedField string) interface{} {
 			return nil, err
 		}
 		mask := NewMask(list.Collect())
+		mask.seed = seed
 		return mask.Mask(input)
 	}
 }

@@ -22,11 +22,12 @@ import (
 
 	"github.com/cgi-fr/pimo/pkg/model"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestMaskingShouldReplaceSensitiveValueByHashing(t *testing.T) {
 	nameList := []model.Entry{"Michel", "Marc", "Matthias", "Youen", "Alexis"}
-	mask := MaskEngine{nameList}
+	mask := NewMask(nameList)
 
 	data := "Alexis"
 	result, err := mask.Mask(data)
@@ -38,13 +39,55 @@ func TestMaskingShouldReplaceSensitiveValueByHashing(t *testing.T) {
 }
 
 func TestFactoryShouldCreateAMask(t *testing.T) {
-	maskingConfig := model.Masking{Mask: model.MaskType{Hash: []model.Entry{"Mickael", "Benjamin", "Michel"}}}
-	factoryConfig := model.MaskFactoryConfiguration{Masking: maskingConfig, Seed: 0}
-	config, present, err := Factory(factoryConfig)
-	waitedConfig := MaskEngine{[]model.Entry{"Mickael", "Benjamin", "Michel"}}
-	assert.Equal(t, waitedConfig, config, "should be equal")
-	assert.True(t, present, "should be true")
-	assert.Nil(t, err, "error should be nil")
+	for _, tc := range []struct {
+		name     string
+		hashSeed int64
+		want     model.Entry
+	}{
+		{"legacy without seed", 0, "Benjamin"},
+		{"keyed with seed", 42, "Mickael"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			maskingConfig := model.Masking{Mask: model.MaskType{Hash: []model.Entry{"Mickael", "Benjamin", "Michel"}}}
+			factoryConfig := model.MaskFactoryConfiguration{Masking: maskingConfig, Seed: 1234, HashSeed: tc.hashSeed}
+			config, present, err := Factory(factoryConfig)
+			require.NoError(t, err)
+			require.True(t, present)
+			result, err := config.Mask("1")
+			require.NoError(t, err)
+			assert.Equal(t, tc.want, result)
+		})
+	}
+}
+
+func TestIndexUsesGlobalAndRecordSeed(t *testing.T) {
+	for _, tc := range []struct {
+		seed  int64
+		field string
+		want  int
+	}{
+		{0, "", 23},
+		{42, "", 56},
+		{2, "", 32},
+		{42, "north", 12},
+		{42, "south", 45},
+		{2, "north", 45},
+		{0, "north", 27},
+	} {
+		record := model.NewDictionary()
+		if tc.field != "" {
+			record.Set("region", tc.field)
+		}
+		got, err := Index("E123456", 64, tc.seed, model.NewSeeder("region", tc.seed), record.Pack())
+		require.NoError(t, err)
+		assert.Equal(t, tc.want, got)
+	}
+}
+
+func TestMaskEmptyChoices(t *testing.T) {
+	mask := NewMask(nil)
+	_, err := mask.Mask("value")
+	require.ErrorContains(t, err, "empty list")
 }
 
 func TestFactoryShouldNotCreateAMaskFromAnEmptyConfig(t *testing.T) {

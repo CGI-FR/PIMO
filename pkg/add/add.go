@@ -33,9 +33,9 @@ type MaskEngine struct {
 }
 
 // NewMask return a MaskEngine from a value
-func NewMask(value model.Entry, tmpl tmpl.FuncMap, seed int64, seedField string) (MaskEngine, error) {
+func NewMask(value model.Entry, tmpl tmpl.FuncMap, seed, hashSeed int64, seedField string) (MaskEngine, error) {
 	if tmplstr, ok := value.(string); ok {
-		temp, err := template.NewEngine(tmplstr, tmpl, seed, seedField)
+		temp, err := template.NewEngine(tmplstr, tmpl, seed, hashSeed, seedField)
 		return MaskEngine{value, temp}, err
 	}
 	return MaskEngine{model.CleanTypes(value), nil}, nil
@@ -48,7 +48,7 @@ func (am MaskEngine) MaskContext(context model.Dictionary, key string, contexts 
 	if !present {
 		if am.template != nil {
 			var output bytes.Buffer
-			if err := am.template.Execute(&output, contexts[0].UnpackUnordered()); err != nil {
+			if err := contexts[0].ExecuteTemplate(&output, am.template); err != nil {
 				return context, err
 			}
 			context.Set(key, output.String())
@@ -63,7 +63,7 @@ func (am MaskEngine) MaskContext(context model.Dictionary, key string, contexts 
 // Create a mask from a configuration
 func Factory(conf model.MaskFactoryConfiguration) (model.MaskContextEngine, bool, error) {
 	if conf.Masking.Mask.Add != nil {
-		mask, err := NewMask(conf.Masking.Mask.Add, conf.Functions, conf.Seed, conf.Masking.Seed.Field)
+		mask, err := NewMask(conf.Masking.Mask.Add, conf.Functions, conf.Seed, conf.HashSeed, conf.Masking.Seed.Field)
 		return mask, true, err
 	}
 	return nil, false, nil

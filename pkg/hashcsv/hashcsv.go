@@ -20,23 +20,22 @@ package hashcsv
 import (
 	"bytes"
 	"fmt"
-	"hash/fnv"
-	"math/rand"
 	"strconv"
 	"strings"
 	"text/template"
 	"unicode/utf8"
 
+	"github.com/cgi-fr/pimo/pkg/hash"
 	"github.com/cgi-fr/pimo/pkg/model"
 	"github.com/cgi-fr/pimo/pkg/sha3"
 	"github.com/cgi-fr/pimo/pkg/uri"
 	"github.com/rs/zerolog/log"
 )
 
-// MaskEngine is a list of masking value and a rand init to mask
+// MaskEngine selects a CSV row by hashing the input.
 type MaskEngine struct {
-	rand            *rand.Rand
-	seeder          model.Seeder
+	hashSeed        int64
+	hashSeeder      model.Seeder
 	template        *template.Template
 	header          bool
 	sep             rune
@@ -47,8 +46,8 @@ type MaskEngine struct {
 	identifierGen   sha3.MaskEngine
 }
 
-// NewMask create a MaskRandomChoiceInCSV with a seed
-func NewMask(conf model.ChoiceInCSVType, seed int64, seeder model.Seeder) (MaskEngine, error) {
+// NewMask creates a hashInCSV mask; the row selection uses hashSeed, the identifier uses seed.
+func NewMask(conf model.ChoiceInCSVType, seed int64, seeder model.Seeder, hashSeed int64, hashSeeder model.Seeder) (MaskEngine, error) {
 	template, err := template.New("template-randomInCsv").Parse(conf.URI)
 	if err != nil {
 		return MaskEngine{}, err
@@ -62,10 +61,9 @@ func NewMask(conf model.ChoiceInCSVType, seed int64, seeder model.Seeder) (MaskE
 		comment, _ = utf8.DecodeRune([]byte(conf.Comment))
 	}
 	genIdentifier, err := sha3.NewMask(conf.Identifier.Length, conf.Identifier.Resistance, conf.Identifier.Domain, conf.Identifier.MaxStrLen, seed, seeder)
-	// nolint: gosec
 	return MaskEngine{
-		rand:            rand.New(rand.NewSource(seed)),
-		seeder:          seeder,
+		hashSeed:        hashSeed,
+		hashSeeder:      hashSeeder,
 		template:        template,
 		header:          conf.Header,
 		sep:             sep,
@@ -77,19 +75,9 @@ func NewMask(conf model.ChoiceInCSVType, seed int64, seeder model.Seeder) (MaskE
 	}, err
 }
 
-// Mask choose a mask value randomly
+// Mask chooses a data row, excluding the header when present.
 func (mrl MaskEngine) Mask(e model.Entry, context ...model.Dictionary) (model.Entry, error) {
 	log.Info().Msg("Mask hashInCSV")
-
-	if len(context) > 0 {
-		seed, ok, err := mrl.seeder(context[0])
-		if err != nil {
-			return nil, err
-		}
-		if ok {
-			mrl.rand.Seed(seed)
-		}
-	}
 
 	var output bytes.Buffer
 	var tmplContext any
@@ -109,17 +97,21 @@ func (mrl MaskEngine) Mask(e model.Entry, context ...model.Dictionary) (model.En
 		return nil, err
 	}
 
+	start := 0
 	if mrl.header {
-		if records.Len() < 2 {
-			log.Warn().Msg("empty CSV ressource")
-			return nil, fmt.Errorf("cannot mask with hashInCSV from empty CSV")
-		}
-		h := fnv.New32a()
-		if _, err := h.Write([]byte(fmt.Sprintf("%v", e))); err != nil {
-			return nil, err
-		}
-		record := records.Get(int(h.Sum32())%(records.Len()-1) + 1)
-		obj := model.NewDictionary()
+		start = 1
+	}
+	if records.Len() <= start {
+		log.Warn().Msg("empty CSV ressource")
+		return nil, fmt.Errorf("cannot mask with hashInCSV from empty CSV")
+	}
+	index, err := hash.Index(e, records.Len()-start, mrl.hashSeed, mrl.hashSeeder, context...)
+	if err != nil {
+		return nil, err
+	}
+	record := records.Get(start + index)
+	obj := model.NewDictionary()
+	if mrl.header {
 		headers := records.Get(0)
 		for i, header := range headers {
 			if mrl.trimSpaces {
@@ -128,18 +120,7 @@ func (mrl MaskEngine) Mask(e model.Entry, context ...model.Dictionary) (model.En
 				obj.Set(header, record[i])
 			}
 		}
-		return mrl.GenIdentifierIfNeeded(obj, e, context...)
 	} else {
-		if records.Len() < 1 {
-			log.Warn().Msg("empty CSV ressource")
-			return nil, fmt.Errorf("cannot mask with hashInCSV from empty CSV")
-		}
-		h := fnv.New32a()
-		if _, err := h.Write([]byte(fmt.Sprintf("%v", e))); err != nil {
-			return nil, err
-		}
-		record := records.Get(int(h.Sum32()) % records.Len())
-		obj := model.NewDictionary()
 		for i, value := range record {
 			if mrl.trimSpaces {
 				obj.Set(strconv.Itoa(i), strings.TrimSpace(value))
@@ -147,8 +128,8 @@ func (mrl MaskEngine) Mask(e model.Entry, context ...model.Dictionary) (model.En
 				obj.Set(strconv.Itoa(i), value)
 			}
 		}
-		return mrl.GenIdentifierIfNeeded(obj, e, context...)
 	}
+	return mrl.GenIdentifierIfNeeded(obj, e, context...)
 }
 
 func (mrl MaskEngine) GenIdentifierIfNeeded(obj model.Dictionary, e model.Entry, context ...model.Dictionary) (model.Entry, error) {
@@ -164,25 +145,21 @@ func (mrl MaskEngine) GenIdentifierIfNeeded(obj model.Dictionary, e model.Entry,
 
 // Factory create a mask from a yaml config
 func Factory(conf model.MaskFactoryConfiguration) (model.MaskEngine, bool, error) {
-	seeder := model.NewSeeder(conf.Masking.Seed.Field, conf.Seed)
-
-	// do not set different seeds for different jsonpaths
-
 	if len(conf.Masking.Mask.HashInCSV.URI) != 0 {
-		mask, err := NewMask(conf.Masking.Mask.HashInCSV, conf.Seed, seeder)
+		seeder := model.NewSeeder(conf.Masking.Seed.Field, conf.Seed)
+		hashSeeder := model.NewSeeder(conf.Masking.Seed.Field, conf.HashSeed)
+		mask, err := NewMask(conf.Masking.Mask.HashInCSV, conf.Seed, seeder, conf.HashSeed, hashSeeder)
 		return mask, true, err
 	}
 	return nil, false, nil
 }
 
 func Func(seed int64, seedField string) interface{} {
-	var callnumber int64
 	return func(uri string, header bool, sep string, comment string, fieldsPerRecord int, trimSpaces bool) (model.Entry, error) {
-		mask, err := NewMask(model.ChoiceInCSVType{URI: uri, Header: header, Separator: sep, Comment: comment, FieldsPerRecord: fieldsPerRecord, TrimSpace: trimSpaces}, seed+callnumber, model.NewSeeder(seedField, seed+callnumber))
+		mask, err := NewMask(model.ChoiceInCSVType{URI: uri, Header: header, Separator: sep, Comment: comment, FieldsPerRecord: fieldsPerRecord, TrimSpace: trimSpaces}, seed, nil, seed, nil)
 		if err != nil {
 			return "", err
 		}
-		callnumber++
 		return mask.Mask(nil)
 	}
 }

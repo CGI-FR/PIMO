@@ -42,7 +42,7 @@ type MaskEngine struct {
 	trimSpaces         bool
 }
 
-func NewMask(conf model.FindInCSVType, seed int64, seeder model.Seeder) (MaskEngine, error) {
+func NewMask(conf model.FindInCSVType, seed, hashSeed int64, seeder model.Seeder) (MaskEngine, error) {
 	template, err := template.New("template-findInCsv").Parse(conf.URI)
 	sep := ','
 	if len(conf.Separator) > 0 {
@@ -60,6 +60,7 @@ func NewMask(conf model.FindInCSVType, seed int64, seeder model.Seeder) (MaskEng
 			conf.ExactMatch.Entry,
 			tmpl.FuncMap{},
 			seed,
+			hashSeed,
 			"",
 		)
 		if err != nil {
@@ -70,6 +71,7 @@ func NewMask(conf model.FindInCSVType, seed int64, seeder model.Seeder) (MaskEng
 			conf.ExactMatch.CSV,
 			tmpl.FuncMap{},
 			seed,
+			hashSeed,
 			"")
 		if err != nil {
 			return MaskEngine{}, err
@@ -83,6 +85,7 @@ func NewMask(conf model.FindInCSVType, seed int64, seeder model.Seeder) (MaskEng
 			conf.JaccardMatch.Entry,
 			tmpl.FuncMap{},
 			seed,
+			hashSeed,
 			"",
 		)
 		if err != nil {
@@ -93,6 +96,7 @@ func NewMask(conf model.FindInCSVType, seed int64, seeder model.Seeder) (MaskEng
 			conf.JaccardMatch.CSV,
 			tmpl.FuncMap{},
 			seed,
+			hashSeed,
 			"")
 		if err != nil {
 			return MaskEngine{}, err
@@ -387,13 +391,13 @@ func Factory(conf model.MaskFactoryConfiguration) (model.MaskEngine, bool, error
 	conf.Seed += int64(h.Sum64()) //nolint:gosec
 
 	if len(conf.Masking.Mask.FindInCSV.URI) != 0 {
-		mask, err := NewMask(conf.Masking.Mask.FindInCSV, conf.Seed, seeder)
+		mask, err := NewMask(conf.Masking.Mask.FindInCSV, conf.Seed, conf.HashSeed, seeder)
 		return &mask, true, err
 	}
 	return nil, false, nil
 }
 
-func Func(seed int64, seedField string) interface{} {
+func Func(seed, hashSeed int64, seedField string) interface{} {
 	var callnumber int64
 	return func(uri string, exactMatchEntry string, exactMatchCsv string, jaccardMatchEntry string, jaccardMatchCsv string, expected string, header bool, sep string, comment string, fieldsPerRecord int, trimSpaces bool) (model.Entry, error) {
 		exactMatch := model.ExactMatchType{
@@ -406,7 +410,7 @@ func Func(seed int64, seedField string) interface{} {
 			Entry: jaccardMatchEntry,
 		}
 
-		mask, err := NewMask(model.FindInCSVType{URI: uri, Header: header, ExactMatch: exactMatch, JaccardMatch: jaccardMatch, Expected: expected, Separator: sep, Comment: comment, FieldsPerRecord: fieldsPerRecord, TrimSpace: trimSpaces}, seed+callnumber, model.NewSeeder(seedField, seed+callnumber))
+		mask, err := NewMask(model.FindInCSVType{URI: uri, Header: header, ExactMatch: exactMatch, JaccardMatch: jaccardMatch, Expected: expected, Separator: sep, Comment: comment, FieldsPerRecord: fieldsPerRecord, TrimSpace: trimSpaces}, seed+callnumber, hashSeed, model.NewSeeder(seedField, seed+callnumber))
 		if err != nil {
 			return "", err
 		}
