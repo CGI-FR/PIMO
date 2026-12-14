@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1782487997803,
+  "lastUpdate": 1797249266633,
   "repoUrl": "https://github.com/CGI-FR/PIMO",
   "entries": {
     "Benchmark": [
@@ -18378,6 +18378,126 @@ window.BENCHMARK_DATA = {
             "value": 280,
             "unit": "allocs/op",
             "extra": "397400 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "44274230+adrienaury@users.noreply.github.com",
+            "name": "Adrien Aury",
+            "username": "adrienaury"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "288c68e6fb58d03abbb33c5a287337e5e9e1d455",
+          "message": "fix(hash): key deterministic masks with the effective seed (#459)\n\n* fix(hash): key deterministic masks with the effective seed\n\nUse HMAC-SHA256 for list, URI, CSV and template selections. Cover\nseed precedence and per-record consistency in the Venom suites.\n\nBREAKING CHANGE: historical hash mappings must be regenerated.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\n\n* docs: document breaking hash change for 2.0.0\n\nExplain why seeded hash mappings are incompatible with previous\nreleases and how to keep dataset joins reproducible.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\n\n* fix(hash): keep the 1.x mapping when no seed is configured\n\nWithout a seed (or with --seed 0), PIMO derives the random seed from\nthe clock, which made hash, hashInUri, hashInCSV and the MaskHash*\ntemplate functions non-deterministic between runs.\n\nTrack the configured seed separately (HashSeed) and propagate it to\nnested pipelines. When it is 0, the hash masks keep the unkeyed FNV-1a\nselection of PIMO 1.x, so outputs are unchanged and stable across runs.\nHMAC-SHA256 is only used when a seed or seed.field is configured.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\n\n---------\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+          "timestamp": "2026-12-14T12:45:26+01:00",
+          "tree_id": "f82ed38e825b8e360a3d74d05740b1863828e527",
+          "url": "https://github.com/CGI-FR/PIMO/commit/288c68e6fb58d03abbb33c5a287337e5e9e1d455"
+        },
+        "date": 1797249266204,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 16543,
+            "unit": "ns/op\t   17078 B/op\t     158 allocs/op",
+            "extra": "735878 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 16543,
+            "unit": "ns/op",
+            "extra": "735878 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 17078,
+            "unit": "B/op",
+            "extra": "735878 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 158,
+            "unit": "allocs/op",
+            "extra": "735878 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 881695,
+            "unit": "ns/op\t  549506 B/op\t    1954 allocs/op",
+            "extra": "13508 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 881695,
+            "unit": "ns/op",
+            "extra": "13508 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 549506,
+            "unit": "B/op",
+            "extra": "13508 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 1954,
+            "unit": "allocs/op",
+            "extra": "13508 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 1373079,
+            "unit": "ns/op\t 1514650 B/op\t   20849 allocs/op",
+            "extra": "8296 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 1373079,
+            "unit": "ns/op",
+            "extra": "8296 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 1514650,
+            "unit": "B/op",
+            "extra": "8296 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 20849,
+            "unit": "allocs/op",
+            "extra": "8296 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv)",
+            "value": 25459,
+            "unit": "ns/op\t   23953 B/op\t     280 allocs/op",
+            "extra": "526431 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - ns/op",
+            "value": 25459,
+            "unit": "ns/op",
+            "extra": "526431 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - B/op",
+            "value": 23953,
+            "unit": "B/op",
+            "extra": "526431 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - allocs/op",
+            "value": 280,
+            "unit": "allocs/op",
+            "extra": "526431 times\n4 procs"
           }
         ]
       }
