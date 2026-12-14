@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797252184824,
+  "lastUpdate": 1797257534729,
   "repoUrl": "https://github.com/CGI-FR/PIMO",
   "entries": {
     "Benchmark": [
@@ -18738,6 +18738,126 @@ window.BENCHMARK_DATA = {
             "value": 280,
             "unit": "allocs/op",
             "extra": "411042 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "44274230+adrienaury@users.noreply.github.com",
+            "name": "Adrien Aury",
+            "username": "adrienaury"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "9b0061f6aa723da10c6b839558b1acc292c9b4d6",
+          "message": "chore: upgrade go-devcontainer to v9.2 (#460)\n\nGo 1.24.1 -> 1.27.4 (the golang.org/x/* bumps now require Go 1.26),\ngolangci-lint 1.64.6 -> 2.15.0, venom 1.2.0 -> 1.3.0,\nneon 1.11.2 -> 1.19.0.\n\n- add a golangci-lint v2 configuration keeping the checks and the\n  default exclusions of v1 (goimports is now a formatter, so it moves\n  from the linters list of build.yml to the config, and gci no longer\n  needs to be disabled)\n- check the error of the range-over-func loops in sources_test.go (new\n  errcheck behavior)\n- mock.yml: set the curl User-Agent explicitly instead of depending on\n  the curl version shipped in the image\n- devcontainer.json: replace the golangci-lint v1 editor flags\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+          "timestamp": "2026-12-14T15:03:12+01:00",
+          "tree_id": "1da5fb003718d73cab1ee6eada7719d0678ee850",
+          "url": "https://github.com/CGI-FR/PIMO/commit/9b0061f6aa723da10c6b839558b1acc292c9b4d6"
+        },
+        "date": 1797257534313,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 18368,
+            "unit": "ns/op\t   16997 B/op\t     154 allocs/op",
+            "extra": "675614 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 18368,
+            "unit": "ns/op",
+            "extra": "675614 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 16997,
+            "unit": "B/op",
+            "extra": "675614 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 154,
+            "unit": "allocs/op",
+            "extra": "675614 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 1104317,
+            "unit": "ns/op\t  556828 B/op\t    1946 allocs/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 1104317,
+            "unit": "ns/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 556828,
+            "unit": "B/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 1946,
+            "unit": "allocs/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 1444360,
+            "unit": "ns/op\t 1518373 B/op\t   20793 allocs/op",
+            "extra": "7968 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 1444360,
+            "unit": "ns/op",
+            "extra": "7968 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 1518373,
+            "unit": "B/op",
+            "extra": "7968 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 20793,
+            "unit": "allocs/op",
+            "extra": "7968 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv)",
+            "value": 26079,
+            "unit": "ns/op\t   23988 B/op\t     280 allocs/op",
+            "extra": "462932 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - ns/op",
+            "value": 26079,
+            "unit": "ns/op",
+            "extra": "462932 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - B/op",
+            "value": 23988,
+            "unit": "B/op",
+            "extra": "462932 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - allocs/op",
+            "value": 280,
+            "unit": "allocs/op",
+            "extra": "462932 times\n4 procs"
           }
         ]
       }
