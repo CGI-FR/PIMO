@@ -266,22 +266,16 @@ app.ports.updateOutputEditor.subscribe((output) => {
 var resultFlowchart = document.getElementById("flowchart");
 mermaid.initialize({ startOnLoad: true });
 
-app.ports.updateFlow.subscribe((data) => {
+app.ports.updateFlow.subscribe(async (data) => {
   try {
-    mermaid.parse(data);
-    const cb = function (svgGraph) {
-      if (document.getElementById("div")) {
-        resultFlowchart.removeChild(document.getElementById("dflowchartGraph"));
-      }
-      var graph = document.createElement("dflowchartGraph");
-      graph.id = "dflowchartGraph";
-      graph.innerHTML = svgGraph;
-      resultFlowchart.appendChild(graph);
-    };
-    mermaid.render("flowchartGraph", data, cb, resultFlowchart);
+    const { svg } = await mermaid.render("flowchartGraph", data, resultFlowchart);
+    const graph = document.createElement("dflowchartGraph");
+    graph.id = "dflowchartGraph";
+    graph.innerHTML = svg;
+    resultFlowchart.replaceChildren(graph);
   } catch (error) {
     let error_msg = document.createElement("span");
-    error_msg.appendChild(document.createTextNode("flow chart is not in mermaid format : " + error.str));
+    error_msg.appendChild(document.createTextNode("flow chart is not in mermaid format : " + (error.str || error.message || error)));
     let src = document.createElement("span");
     src.appendChild(document.createTextNode(data));
 
