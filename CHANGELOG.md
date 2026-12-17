@@ -20,6 +20,7 @@ Types of changes
 - `Changed` **breaking**: with a configured seed or `seed.field`, these masks return different pseudonyms than PIMO 1.x for the same inputs. These pseudonyms are often used as join keys between datasets masked separately, so data masked with 1.x and 2.0 no longer match. This incompatible change of output is why this release is a new major version. Regenerate related datasets together, with the same seed and the same ordered choices.
 - `Changed` configurations without a seed (or with `--seed 0`) are not affected: these masks stay deterministic across runs and keep the PIMO 1.x mapping.
 - `Added` `template-each` supports the `Mask*` template functions, like `template`.
+- `Security` upgrade vulnerable indirect Go dependencies used by the `parquet` command and the JSON schema support: `google.golang.org/grpc` (1.83.2), `github.com/klauspost/compress` (1.20.2), `github.com/apache/thrift` (0.24.0), `github.com/buger/jsonparser` (1.1.2) and `github.com/andybalholm/brotli` (1.2.7).
 
 ## [1.32.0]
 
