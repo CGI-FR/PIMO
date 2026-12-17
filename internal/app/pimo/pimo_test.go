@@ -18,9 +18,13 @@
 package pimo_test
 
 import (
+	"bytes"
 	"fmt"
 	"io"
+	"net/http"
+	"net/http/httptest"
 	"os"
+	"strings"
 	"testing"
 	"time"
 
@@ -383,6 +387,57 @@ func TestExecuteMapWithAttributes(t *testing.T) {
 	assert.Nil(t, err)
 	assert.NotEqual(t, "John", newData["name"])
 	assert.NotEqual(t, "25", newData["name@age"])
+}
+
+func TestPlayLogsRequests(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name   string
+		method string
+		path   string
+		status int
+		log    string
+	}{
+		{
+			name:   "request handled without error",
+			method: http.MethodGet,
+			path:   "/unknown.html",
+			status: http.StatusNotFound,
+			log:    "method=GET, uri=/unknown.html, status=404, host=example.com, origin=pimo-test\n err=\n",
+		},
+		{
+			name:   "request rejected with an error",
+			method: http.MethodPut,
+			path:   "/play",
+			status: http.StatusMethodNotAllowed,
+			log:    "method=PUT, uri=/play, status=405, host=example.com, origin=pimo-test\n err=code=405, message=Method Not Allowed\n",
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			t.Parallel()
+
+			router := pimo.Play(false)
+			logs := &bytes.Buffer{}
+			router.Logger.SetOutput(logs)
+
+			request := httptest.NewRequest(test.method, test.path, nil)
+			request.Header.Set("User-Agent", "pimo-test")
+			response := httptest.NewRecorder()
+
+			router.ServeHTTP(response, request)
+
+			assert.Equal(t, test.status, response.Code)
+
+			timestamp, line, found := strings.Cut(logs.String(), " : ")
+			assert.True(t, found)
+			_, err := time.Parse(time.RFC3339, timestamp)
+			assert.NoError(t, err)
+			assert.Equal(t, test.log, line)
+		})
+	}
 }
 
 func BenchmarkFindInCSVIteration(b *testing.B) {

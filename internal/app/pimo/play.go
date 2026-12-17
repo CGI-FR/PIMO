@@ -2,11 +2,13 @@ package pimo
 
 import (
 	"embed"
+	"encoding/json"
 	"fmt"
 	"io/fs"
 	"net/http"
 	"net/url"
 	"strings"
+	"time"
 
 	"github.com/cgi-fr/pimo/pkg/flow"
 	"github.com/cgi-fr/pimo/pkg/jsonline"
@@ -23,9 +25,22 @@ func Play(enableSecurity bool) *echo.Echo {
 	router := echo.New()
 
 	router.Use(middleware.CORS())
-	router.Use(middleware.LoggerWithConfig(middleware.LoggerConfig{
-		Format: "${time_rfc3339} : method=${method}, uri=${uri}, status=${status}, host=${host}, origin=${user_agent}\n" +
-			" err=${error}\n",
+	router.Use(middleware.RequestLoggerWithConfig(middleware.RequestLoggerConfig{
+		LogMethod:    true,
+		LogURI:       true,
+		LogStatus:    true,
+		LogHost:      true,
+		LogUserAgent: true,
+		LogError:     true,
+		// let the global error handler set the status code before it is logged
+		HandleError: true,
+		LogValuesFunc: func(c echo.Context, v middleware.RequestLoggerValues) error {
+			_, err := fmt.Fprintf(c.Logger().Output(),
+				"%s : method=%s, uri=%s, status=%d, host=%s, origin=%s\n err=%s\n",
+				time.Now().Format(time.RFC3339), v.Method, v.URI, v.Status, v.Host, v.UserAgent, escapeError(v.Error))
+
+			return err
+		},
 	}))
 
 	if enableSecurity {
@@ -42,6 +57,17 @@ func Play(enableSecurity bool) *echo.Echo {
 	router.POST("/flow", flowchart)
 
 	return router
+}
+
+// escapeError returns the message of err escaped as a JSON string content, so that it always fits on one log line
+func escapeError(err error) string {
+	if err == nil {
+		return ""
+	}
+
+	escaped, _ := json.Marshal(err.Error()) // marshaling a string never fails
+
+	return string(escaped[1 : len(escaped)-1])
 }
 
 // play binds client interface data entry to be processed and returns the transformed json to client
