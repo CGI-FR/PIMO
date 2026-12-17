@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797531019647,
+  "lastUpdate": 1797533893986,
   "repoUrl": "https://github.com/CGI-FR/PIMO",
   "entries": {
     "Benchmark": [
@@ -19458,6 +19458,126 @@ window.BENCHMARK_DATA = {
             "value": 280,
             "unit": "allocs/op",
             "extra": "351715 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "44274230+adrienaury@users.noreply.github.com",
+            "name": "Adrien Aury",
+            "username": "adrienaury"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f5bc76e958b9d4b5036b6850c81fc526704a0f0c",
+          "message": "fix(deps): update PIMO Play browser dependencies (#467) (#473)\n\n* fix(deps): update PIMO Play browser dependencies (#467)\n\nUse the async Mermaid 10 renderer and replace the previous graph.\n\nKeep YAML 1 consumers separate from the Monaco YAML 2 upgrade.\n\nKaTeX remains on 0.16.x as required by Mermaid 10.9.8. The fix for\n\nGHSA-238p-pmpm-9mq7 requires 0.18.2 or a compatible backport.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\n\n* fix(play): serialize Mermaid renders and clear empty graphs\n\nKeep only the latest pending flow to prevent duplicate SVG nodes.\n\nSkip Mermaid for empty masking configurations. Refs #467.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\n\n---------\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+          "timestamp": "2026-12-17T19:48:18+01:00",
+          "tree_id": "9518e575efe7a2d944ebe628275eb1cea12b0005",
+          "url": "https://github.com/CGI-FR/PIMO/commit/f5bc76e958b9d4b5036b6850c81fc526704a0f0c"
+        },
+        "date": 1797533893565,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 20470,
+            "unit": "ns/op\t   16967 B/op\t     154 allocs/op",
+            "extra": "569611 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 20470,
+            "unit": "ns/op",
+            "extra": "569611 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 16967,
+            "unit": "B/op",
+            "extra": "569611 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 154,
+            "unit": "allocs/op",
+            "extra": "569611 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 1254234,
+            "unit": "ns/op\t  568500 B/op\t    1950 allocs/op",
+            "extra": "9223 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 1254234,
+            "unit": "ns/op",
+            "extra": "9223 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 568500,
+            "unit": "B/op",
+            "extra": "9223 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 1950,
+            "unit": "allocs/op",
+            "extra": "9223 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 1791811,
+            "unit": "ns/op\t 1518155 B/op\t   20794 allocs/op",
+            "extra": "6087 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 1791811,
+            "unit": "ns/op",
+            "extra": "6087 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 1518155,
+            "unit": "B/op",
+            "extra": "6087 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 20794,
+            "unit": "allocs/op",
+            "extra": "6087 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv)",
+            "value": 29333,
+            "unit": "ns/op\t   23907 B/op\t     280 allocs/op",
+            "extra": "425713 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - ns/op",
+            "value": 29333,
+            "unit": "ns/op",
+            "extra": "425713 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - B/op",
+            "value": 23907,
+            "unit": "B/op",
+            "extra": "425713 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - allocs/op",
+            "value": 280,
+            "unit": "allocs/op",
+            "extra": "425713 times\n4 procs"
           }
         ]
       }
