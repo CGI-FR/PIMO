@@ -266,14 +266,41 @@ app.ports.updateOutputEditor.subscribe((output) => {
 var resultFlowchart = document.getElementById("flowchart");
 mermaid.initialize({ startOnLoad: true });
 
-app.ports.updateFlow.subscribe(async (data) => {
+// Mermaid uses the live container as scratch space. Keep only the latest queued flow.
+let pendingFlow;
+let renderingFlow = false;
+app.ports.updateFlow.subscribe(async (flow) => {
+  pendingFlow = flow;
+  if (renderingFlow) return;
+
+  renderingFlow = true;
+  try {
+    while (pendingFlow !== undefined) {
+      const data = pendingFlow;
+      pendingFlow = undefined;
+      if (!data.trim()) {
+        resultFlowchart.replaceChildren();
+      } else {
+        await renderFlow(data);
+      }
+    }
+  } finally {
+    renderingFlow = false;
+  }
+});
+
+async function renderFlow(data) {
   try {
     const { svg } = await mermaid.render("flowchartGraph", data, resultFlowchart);
+    if (pendingFlow !== undefined) return;
+
     const graph = document.createElement("dflowchartGraph");
     graph.id = "dflowchartGraph";
     graph.innerHTML = svg;
     resultFlowchart.replaceChildren(graph);
   } catch (error) {
+    if (pendingFlow !== undefined) return;
+
     let error_msg = document.createElement("span");
     error_msg.appendChild(document.createTextNode("flow chart is not in mermaid format : " + (error.str || error.message || error)));
     let src = document.createElement("span");
@@ -281,7 +308,7 @@ app.ports.updateFlow.subscribe(async (data) => {
 
     resultFlowchart.replaceChildren(error_msg, src);
   }
-});
+}
 
 // CTRL + S download masking.yaml file
 document.addEventListener(
