@@ -31,10 +31,12 @@ export default (isProd) => {
             ],
         },
         devServer: {
-            proxy: {
-                '/play': 'http://localhost:3010',
-                '/flow': 'http://localhost:3010',
-            },
+            proxy: [
+                {
+                    context: ['/play', '/flow'],
+                    target: 'http://localhost:3010',
+                },
+            ],
         },
         watchOptions: {
             ignored: /node_modules/,
