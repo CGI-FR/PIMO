@@ -13,6 +13,12 @@ You need :
 
 Details are available on [the official Visual Studio documentation](https://code.visualstudio.com/docs/remote/containers#_getting-started).
 
+#### PIMO Play frontend
+
+The PIMO Play frontend in `web/play` uses Yarn Classic 1.22 and requires Node.js `^22.22.3 || ^24.15.0 || >=26.0.0`, as declared by `engines` in `web/play/package.json`. The devcontainer provides Node.js 24 from its Alpine packages, and the CI and release workflows build PIMO Play inside that container.
+
+To run the development server, start `pimo play` on its default port 3010, then run `yarn install`, `yarn tailwind-elm` and `yarn start` in `web/play`. The development server forwards `/play` and `/flow` requests to `pimo play`.
+
 ### Steps to submit a contribution
 
 1. Make sure the topic is not already discussed by an opened issue

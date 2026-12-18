@@ -3,6 +3,9 @@
     "version": "1.0.0",
     "private": true,
     "type": "module",
+    "engines": {
+        "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+    },
     "scripts": {
         "test": "elm-test",
         "tailwind-elm": "elm-tailwind-modules --tailwind-config ./tailwind.config.cjs --dir gen/",
