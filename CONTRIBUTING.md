@@ -17,7 +17,11 @@ Details are available on [the official Visual Studio documentation](https://code
 
 The PIMO Play frontend in `web/play` uses Yarn Classic 1.22 and requires Node.js `^22.22.3 || ^24.15.0 || >=26.0.0`, as declared by `engines` in `web/play/package.json`. The devcontainer provides Node.js 24 from its Alpine packages, and the CI and release workflows build PIMO Play inside that container.
 
-To run the development server, start `pimo play` on its default port 3010, then run `yarn install`, `yarn tailwind-elm` and `yarn start` in `web/play`. The development server forwards `/play` and `/flow` requests to `pimo play`.
+To run the development server, start `pimo play` on its default port 3010, then run `yarn install --frozen-lockfile`, `yarn tailwind-elm` and `yarn start` in `web/play`. The development server forwards `/play` and `/flow` requests to `pimo play`.
+
+To update dependencies intentionally, edit `web/play/package.json` and run `yarn install` without `--frozen-lockfile` in `web/play`, or use `yarn upgrade <package>` to refresh a resolution within its range. Review and commit the `yarn.lock` diff along with any manifest changes. Keep `elm-webpack-loader` pinned to `8.0.1` until newer versions work on Windows (#476).
+
+From the repository root in the initialized devcontainer, run `neon build-web build-web-wasm` to verify both production builds. These are the same targets used by PR CI (`neon test-int`) and releases. Each installs from the frozen lockfile, generates the Tailwind Elm modules and checks every emitted JavaScript file with `node --check`. The embedded build is checked before the WASM build replaces `web/play/dist`.
 
 ### Steps to submit a contribution
 
