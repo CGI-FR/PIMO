@@ -58,481 +58,10 @@
   resolved "https://registry.yarnpkg.com/@colordx/core/-/core-7.6.0.tgz#ec8fe397a49e7f822242b4791f1ac2523aca1a27"
   integrity sha512-I0GzHX+4cH2kbCBk/qwbghnlKnmURE8X3TcSPPHpuwHnmIRQkusoll//W6gnXA19xcSe0uxxgm7t4MtU3KY71g==
 
-"@csstools/cascade-layer-name-parser@^3.0.3":
-  version "3.0.3"
-  resolved "https://registry.yarnpkg.com/@csstools/cascade-layer-name-parser/-/cascade-layer-name-parser-3.0.3.tgz#545f96f004bc091b023287c3b66f953b78ca301a"
-  integrity sha512-9HiTRVY6yOywrAlBBlQ8KToKfwBlDmLNqTvh52BIe323BepJtFyWc+WQ4NnKWlTrvf3doP+EBOyAbnmFH/ay9Q==
-
-"@csstools/color-helpers@^6.1.3":
-  version "6.1.3"
-  resolved "https://registry.yarnpkg.com/@csstools/color-helpers/-/color-helpers-6.1.3.tgz#fb5643a6ee828cc10c4a1aa6a6606940f459d780"
-  integrity sha512-c6CpX5G1pvuOKTXiRFJ54Lzc8zQrZ3qUjp44QC5DJNt1OmA1vmfUxOMCcKdDqsvffVDG0/MHnY63J+Mn0nmdUg==
-
-"@csstools/css-calc@^3.4.4":
-  version "3.4.4"
-  resolved "https://registry.yarnpkg.com/@csstools/css-calc/-/css-calc-3.4.4.tgz#05416934945345f6ff69a354a7822faa9e742dea"
-  integrity sha512-Jwo1Z8DUsZ8xVOLBdLMfhjJFvWD6pqaUTlBNQZ+qIB2i9g7yG8kd/UBJj2c9J9Twr+u87cjy9BjkmfvMbyOk3Q==
-
-"@csstools/css-color-parser@^4.2.8":
-  version "4.2.8"
-  resolved "https://registry.yarnpkg.com/@csstools/css-color-parser/-/css-color-parser-4.2.8.tgz#d3e30fcb87de2d74847c9474c21942d4529aa7e2"
-  integrity sha512-JLsKBee9dmnA3L+H+vYK4lQ6n5CoY3yEnh33zdlMutRfrTxtqt+hFeoZ1maHRt5vLw67huDLpOkDb3rl9A51MQ==
-  dependencies:
-    "@csstools/color-helpers" "^6.1.3"
-    "@csstools/css-calc" "^3.4.4"
-
-"@csstools/css-parser-algorithms@^4.0.3":
-  version "4.0.3"
-  resolved "https://registry.yarnpkg.com/@csstools/css-parser-algorithms/-/css-parser-algorithms-4.0.3.tgz#d3f9a5502b828fca49511a66aa274b279e15157d"
-  integrity sha512-EpCfUDaJtwohPHC7egoXxPGT/R1/WyyAhw87MKB/7BPPZvZU+IcEqo4er5FpLnby2Gvwt9Lpxy+WNEDyFjoXtA==
-
 "@csstools/css-tokenizer@^4.0.2", "@csstools/css-tokenizer@^4.0.3":
   version "4.0.3"
   resolved "https://registry.yarnpkg.com/@csstools/css-tokenizer/-/css-tokenizer-4.0.3.tgz#eeab5057075343851c12b5181bd6efb463b0dd11"
   integrity sha512-gdkFe/Z4KU1q8Y5S3GYScXGcOnO56dgWwIs5+97Ij1VIKISItOIUlCXUq4VLbdnRclF+SSQ49sLsn3KeV111AA==
-
-"@csstools/custom-function-parser@^2.0.0":
-  version "2.0.0"
-  resolved "https://registry.yarnpkg.com/@csstools/custom-function-parser/-/custom-function-parser-2.0.0.tgz#4d0258697eba169d844a335b191f78d09de07acd"
-  integrity sha512-9JVAwMXyASXZmetCIAhBp16DNEZSKzRMoqwJ85MJwtqGZUB87SlKafXX+UXM+tRc1teVby7l004RuhYmAYWROQ==
-
-"@csstools/generate-idents@^1.0.0":
-  version "1.0.0"
-  resolved "https://registry.yarnpkg.com/@csstools/generate-idents/-/generate-idents-1.0.0.tgz#2dd29769761fa54ddf843b2630fe058de9ba1688"
-  integrity sha512-TT2gWdTvPXNBFN6ntxDv8ZH23YCbRuWIyYzatKgYROvdMfjBHOuup2f4qQVnOOtIgzHjsmn66xvCi90SgARdsQ==
-
-"@csstools/media-query-list-parser@^5.0.3":
-  version "5.0.3"
-  resolved "https://registry.yarnpkg.com/@csstools/media-query-list-parser/-/media-query-list-parser-5.0.3.tgz#6071666af76c0793e507c457e68c3a3ed3d9232a"
-  integrity sha512-d4ioZO/Qdqwl2nWSP1qChTIKWFGOdPKifpq5D5MbjG8etr6jG24oxoD8MvuuIXRrhLDp8bFnLYAv3TJLfepu5A==
-
-"@csstools/postcss-alpha-function@^2.0.17":
-  version "2.0.18"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-alpha-function/-/postcss-alpha-function-2.0.18.tgz#b455d8a222f1ea3a517c947e9434060a8322f0e4"
-  integrity sha512-gh3X7pN4YRoCjUSRADDrd6pOBVyCa8Bp5q0ABDRMqbV9tQvXDkYzXC/wp7LnkK3DvTj+2sl0+Fgm2Ri+2GRFbQ==
-  dependencies:
-    "@csstools/css-color-parser" "^4.2.8"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-
-"@csstools/postcss-cascade-layers@^6.0.2":
-  version "6.0.2"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-cascade-layers/-/postcss-cascade-layers-6.0.2.tgz#6bedb6116a33cb2bb1238fb056f4284610196b6e"
-  integrity sha512-oquOebjbbW8QsAdj8NnwQKoIk5PoPjglXgHlP2m8zKbtde1TQJ9JdvzzPA3pedpgNPejOU5J+42g5rbHwVYdYw==
-  dependencies:
-    "@csstools/selector-specificity" "^6.0.1"
-    postcss-selector-parser "^7.1.1"
-
-"@csstools/postcss-color-function-display-p3-linear@^2.0.17":
-  version "2.0.17"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-color-function-display-p3-linear/-/postcss-color-function-display-p3-linear-2.0.17.tgz#34920e85e9174a463ae57a5b8ca750184e6a4995"
-  integrity sha512-mWHJFKGjdX5sM/swXhWoN2fE5tLCu9PWA/lIsPgTJKUO4b2PexOLPX9NqnSdWbns6Msuo2ch+P8GwcQ2XEPyiw==
-  dependencies:
-    "@csstools/css-color-parser" "^4.2.8"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-
-"@csstools/postcss-color-function@^5.0.16":
-  version "5.0.17"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-color-function/-/postcss-color-function-5.0.17.tgz#8c371dedc85d87f135c89836343ed3d34f797a02"
-  integrity sha512-7dPFVsOhineX4EE7XuNlSAaWl93ra16jWLrUxW/bc+T5XEdDxE3Y8kRaSowPLVy7dz/Ha/4k7qCKVbZQ6o5JHQ==
-  dependencies:
-    "@csstools/css-color-parser" "^4.2.8"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-
-"@csstools/postcss-color-mix-function@^4.0.17":
-  version "4.0.17"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-color-mix-function/-/postcss-color-mix-function-4.0.17.tgz#74f5a4e9586fed96326a9b17d6d21374ba259e06"
-  integrity sha512-inr2Zz17qZvG18d8bsqbZF/QSK1rtwQgyfsdIlAO2v966vRtLxpU/szm+yubc7sZEIxNHXhfN6OaD3D601U+mA==
-  dependencies:
-    "@csstools/css-color-parser" "^4.2.8"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-
-"@csstools/postcss-color-mix-variadic-function-arguments@^2.0.17":
-  version "2.0.17"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-color-mix-variadic-function-arguments/-/postcss-color-mix-variadic-function-arguments-2.0.17.tgz#29205ab429499354f64f968e51b0c2d5e065ce6b"
-  integrity sha512-ECw0jZ+RNV3l5ptUC9E872X8oH3ZH4q+GkMSU3vDFzpl5cLRYesX1DBgls6N6HpUkF3rp7mRhGrYXo/v+T7SaA==
-  dependencies:
-    "@csstools/css-color-parser" "^4.2.8"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-
-"@csstools/postcss-container-rule-prelude-list@^1.0.5":
-  version "1.0.5"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-container-rule-prelude-list/-/postcss-container-rule-prelude-list-1.0.5.tgz#6a36e7d3e16216a6e4770473a338624dd2280770"
-  integrity sha512-XyIZrfQPyNxHUdIvYisneMWHt4vGwPzX1lH8wqsoC1VB4gNhJjxHKv3A4VVgw/jEPu4BtaCoMis4lbTH9hR5Vw==
-  dependencies:
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-
-"@csstools/postcss-content-alt-text@^3.0.9":
-  version "3.0.9"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-content-alt-text/-/postcss-content-alt-text-3.0.9.tgz#c436c72c0219eff18d09789b9b621c5072005163"
-  integrity sha512-Z2oQIpor9GK4CDJVZ1xt/KZemR+d+lnuDditL65NxAwv4C0CUL2FCq00Gd7bL/A9QxeP/jU5kEBNoo3uZEvL8w==
-  dependencies:
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-
-"@csstools/postcss-contrast-color-function@^3.0.17":
-  version "3.0.17"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-contrast-color-function/-/postcss-contrast-color-function-3.0.17.tgz#bebcc0db20e0827c028882fb74a69a38ffc16ee6"
-  integrity sha512-CjwyLimqmJtEWU5YhiHFAqFg8aeIj6lbxfOxtf/1nkOjJz2QbKPYTuF5g/n5wpYl9m5ye90qQiFzh6MkfEtw4A==
-  dependencies:
-    "@csstools/css-color-parser" "^4.2.8"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-
-"@csstools/postcss-custom-functions@^1.1.0":
-  version "1.1.0"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-custom-functions/-/postcss-custom-functions-1.1.0.tgz#e1d2776334c3d5b90ae937283550dc3e2b47736e"
-  integrity sha512-PL9xRiCxTeT4FL2Hh04VqVbwL1jwUY08vpdjDdcfaNdbcB95+E0qSmUs5HgurBXkfqasJ99/FIpA/1M6Oq/cAA==
-  dependencies:
-    "@csstools/cascade-layer-name-parser" "^3.0.3"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/custom-function-parser" "^2.0.0"
-    "@csstools/generate-idents" "^1.0.0"
-    "@csstools/utilities-for-property-registrations" "^1.0.0"
-
-"@csstools/postcss-exponential-functions@^3.0.10":
-  version "3.0.10"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-exponential-functions/-/postcss-exponential-functions-3.0.10.tgz#fff88b9fcc7b3a753c00aa675b2c92e7b0d388f4"
-  integrity sha512-RfcBmXtNeddVZPyH8CEf2JcD5qLuDuccQTT6ecM9K97hZQ5GvFji/CA88YUQQTlGmZwkcSbMeE31yIVmyGYvgw==
-  dependencies:
-    "@csstools/css-calc" "^3.4.4"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-
-"@csstools/postcss-fit-tolerance-property@^1.0.1":
-  version "1.0.1"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-fit-tolerance-property/-/postcss-fit-tolerance-property-1.0.1.tgz#24623ce4ff8f7b8996d1f54a2163358f6fb3ed7a"
-  integrity sha512-z4/7waS/IJWYxuExc9szU2qMoFXmgWPYxmEnmVwVepHXNWuqfI4sk/S09efjjQI3IeA6kosb/xch7mKPh8fR9Q==
-
-"@csstools/postcss-font-format-keywords@^5.0.0":
-  version "5.0.0"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-font-format-keywords/-/postcss-font-format-keywords-5.0.0.tgz#c73345cc6c827ba2d9031f56d4403e079c449a0b"
-  integrity sha512-M1EjCe/J3u8fFhOZgRci74cQhJ7R0UFBX6T+WqoEvjrr8hVfMiV+HTYrzxLY5OW8YllvXYr5Q5t5OvJbsUSeDg==
-  dependencies:
-    "@csstools/utilities" "^3.0.0"
-    postcss-value-parser "^4.2.0"
-
-"@csstools/postcss-font-width-property@^1.0.0":
-  version "1.0.0"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-font-width-property/-/postcss-font-width-property-1.0.0.tgz#a9d92752da085b454d1bde55060bcb8763f6538c"
-  integrity sha512-AvmySApdijbjYQuXXh95tb7iVnqZBbJrv3oajO927ksE/mDmJBiszm+psW8orL2lRGR8j6ZU5Uv9/ou2Z5KRKA==
-  dependencies:
-    "@csstools/utilities" "^3.0.0"
-
-"@csstools/postcss-gamut-mapping@^3.0.17":
-  version "3.0.17"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-gamut-mapping/-/postcss-gamut-mapping-3.0.17.tgz#063c81b62bf5c8afe196cf9e23ef8bb454ec78e5"
-  integrity sha512-qWOkHhEPwPZUdpK8lnuIH1ir1u4N2Uzaobif8cG0RMzzGv8cC74ed3u8dzlx9BRJVWFCef5GhfSCMqfG0BZAsw==
-  dependencies:
-    "@csstools/css-color-parser" "^4.2.8"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-
-"@csstools/postcss-gradients-interpolation-method@^6.0.17":
-  version "6.0.17"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-gradients-interpolation-method/-/postcss-gradients-interpolation-method-6.0.17.tgz#ba62691029b5b90c8345b571127f38b5e0aa22ad"
-  integrity sha512-/jXtztDxXvnasjksPx6bn/YG+NF65NMj3OB7G3MdgKpX4y+EbnJlKyeBktoNIIpOPfCIg9ShQ7ifKmEq0tn8hQ==
-  dependencies:
-    "@csstools/css-color-parser" "^4.2.8"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-
-"@csstools/postcss-hwb-function@^5.0.17":
-  version "5.0.17"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-hwb-function/-/postcss-hwb-function-5.0.17.tgz#1ecc9550aa4800d674efee88b64cf8e1ab9d90d3"
-  integrity sha512-Nhbez9i0UlZKQuXUQ2D3CdNWMXD+dXHErZ0XKRghOm8fncqRmG9ZQK7ipkQPfKPb0aaRsUsxtgkN0WXd8NSvVA==
-  dependencies:
-    "@csstools/css-color-parser" "^4.2.8"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-
-"@csstools/postcss-ic-unit@^5.0.6":
-  version "5.0.6"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-ic-unit/-/postcss-ic-unit-5.0.6.tgz#61682ebb7c28f7c8921768c7722cf23173e1fcd1"
-  integrity sha512-3ZDfdwxJlfc8wwLxJvhgvRpbFkxHBlXl07pBld3QmcLysYW12C3PM7o/nJAbLvpUQ8HeIYbJLwWHSyiwSLs7KQ==
-  dependencies:
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-    postcss-value-parser "^4.2.0"
-
-"@csstools/postcss-image-function@^1.0.8":
-  version "1.0.8"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-image-function/-/postcss-image-function-1.0.8.tgz#797c095eaceb61d55ffdd4d4291d5f8e71fb8c39"
-  integrity sha512-MX4UogkVvGm4Q4jGr9PGujT+3qMy3oT5gAcgwaqtBeT9UVuzakCbjRFRPVwm8y1fnUT5rdWDk26cucsvLrVSkQ==
-  dependencies:
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-
-"@csstools/postcss-initial@^3.0.0":
-  version "3.0.0"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-initial/-/postcss-initial-3.0.0.tgz#f3714d3f5bc77e6d6aa34804c48fd728df25c657"
-  integrity sha512-UVUrFmrTQyLomVepnjWlbBg7GoscLmXLwYFyjbcEnmpeGW7wde6lNpx5eM3eVwZI2M+7hCE3ykYnAsEPLcLa+Q==
-
-"@csstools/postcss-is-pseudo-class@^6.0.3":
-  version "6.0.3"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-is-pseudo-class/-/postcss-is-pseudo-class-6.0.3.tgz#a4df821399c8d44db8faecfb93129bd043755449"
-  integrity sha512-7KJ7jiIdAAKaW82wFoKZqt2bXqE9Mwz4fm9YWWOIrC62o05daLpem1lnyIII6jbbCg6A6q4imWVDkiFIwFrcuQ==
-  dependencies:
-    "@csstools/selector-specificity" "^6.0.1"
-    postcss-selector-parser "^7.1.1"
-
-"@csstools/postcss-light-dark-function@^3.0.9":
-  version "3.0.9"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-light-dark-function/-/postcss-light-dark-function-3.0.9.tgz#1c82c48189558e7566758becc1e0cb704629f30e"
-  integrity sha512-jy2tctDOiWOFy7kE/r0RUY6R1umMBmHvzeGhyXTC+r4HkpNrW7HzD2wN7l/iYwjhDM1FqCejJfWagY3AhW80Rw==
-  dependencies:
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-
-"@csstools/postcss-logical-float-and-clear@^4.0.0":
-  version "4.0.0"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-logical-float-and-clear/-/postcss-logical-float-and-clear-4.0.0.tgz#f9e8f9b03abde8fb63e14f85e11ab6bdef14bc5c"
-  integrity sha512-NGzdIRVj/VxOa/TjVdkHeyiJoDihONV0+uB0csUdgWbFFr8xndtfqK8iIGP9IKJzco+w0hvBF2SSk2sDSTAnOQ==
-
-"@csstools/postcss-logical-overflow@^3.0.0":
-  version "3.0.0"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-logical-overflow/-/postcss-logical-overflow-3.0.0.tgz#bb56b91f6dabec180fd93fc77e35bc2d73f285b8"
-  integrity sha512-5cRg93QXVskM0MNepHpPcL0WLSf5Hncky0DrFDQY/4ozbH5lH7SX5ejayVpNTGSX7IpOvu7ykQDLOdMMGYzwpA==
-
-"@csstools/postcss-logical-overscroll-behavior@^3.0.0":
-  version "3.0.0"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-logical-overscroll-behavior/-/postcss-logical-overscroll-behavior-3.0.0.tgz#989e01da06c55a984212021c3bb5a0631f0d7bf3"
-  integrity sha512-82Jnl/5Wi5jb19nQE1XlBHrZcNL3PzOgcj268cDkfwf+xi10HBqufGo1Unwf5n8bbbEFhEKgyQW+vFsc9iY1jw==
-
-"@csstools/postcss-logical-resize@^4.0.0":
-  version "4.0.0"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-logical-resize/-/postcss-logical-resize-4.0.0.tgz#4fe1e0e8e83ba721bf3afc6810535bc9f1ca9967"
-  integrity sha512-L0T3q0gei/tGetCGZU0c7VN77VTivRpz1YZRNxjXYmW+85PKeI6U9YnSvDqLU2vBT2uN4kLEzfgZ0ThIZpN18A==
-  dependencies:
-    postcss-value-parser "^4.2.0"
-
-"@csstools/postcss-logical-viewport-units@^4.0.5":
-  version "4.0.5"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-logical-viewport-units/-/postcss-logical-viewport-units-4.0.5.tgz#7f421196b52b29888fccba367b29786907d006d5"
-  integrity sha512-JPyNHuEfOahLVyFuy8M55XM2Jewg7eOSnldEiOelXN5nX/+SF63MgXXkQxc4b0Lg5+HlgXN8nzODkjDVKc5z2A==
-  dependencies:
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-
-"@csstools/postcss-media-minmax@^3.0.9":
-  version "3.0.9"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-media-minmax/-/postcss-media-minmax-3.0.9.tgz#e030b52d2c84cc2dd4f73c73c5578c490bb67f6e"
-  integrity sha512-PakjG61mw+h4qsLR8mDunbuVUWTxeWitecU4lCo5f4oig8dhNj3rZkphtCt48+ClQQGsGTLQb+TcJAKwo3FkXA==
-  dependencies:
-    "@csstools/css-calc" "^3.4.4"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/media-query-list-parser" "^5.0.3"
-
-"@csstools/postcss-media-queries-aspect-ratio-number-values@^4.0.3":
-  version "4.0.3"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-media-queries-aspect-ratio-number-values/-/postcss-media-queries-aspect-ratio-number-values-4.0.3.tgz#aaaddb98819ceaa05589d49ca488b55e72cb21be"
-  integrity sha512-rNBghi9kJTIZa9bPQadBA2FljjfS3AbLH2lwYkkKKI70qHcljEfdnPN2Y4pr/H5qw5vvsKNAnO+pI10pbqlhhA==
-  dependencies:
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/media-query-list-parser" "^5.0.3"
-
-"@csstools/postcss-mixins@^1.2.0":
-  version "1.2.0"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-mixins/-/postcss-mixins-1.2.0.tgz#8e3ff4f3e2ab6529992f4ccff203ad0eba8712b6"
-  integrity sha512-iRydljzNNJwIWlRNkF1fp+TPMQL0TXSxUyQiv+YeL4fNN+oSYDnutpCyb4n/y4NIS5xh5oGAwjkONulkvZZTKQ==
-  dependencies:
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/custom-function-parser" "^2.0.0"
-    "@csstools/generate-idents" "^1.0.0"
-    "@csstools/utilities-for-private-properties" "^1.0.1"
-
-"@csstools/postcss-nested-calc@^5.0.2":
-  version "5.0.2"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-nested-calc/-/postcss-nested-calc-5.0.2.tgz#46b98257c49e330f96e4d2c0a099b9afb8a64c9d"
-  integrity sha512-u+OnM8nJQoNHPemTqPtGD/9gs8oM7um9IS8uLNe2L4k5JlDbeZov/Ss/gZjWNhs3cw4Fuj1urtVUhj2iaeyycQ==
-  dependencies:
-    "@csstools/utilities" "^3.0.0"
-    postcss-value-parser "^4.2.0"
-
-"@csstools/postcss-normalize-display-values@^5.0.1":
-  version "5.0.1"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-normalize-display-values/-/postcss-normalize-display-values-5.0.1.tgz#a8bb239b9bd0af5cf26f247509417a955f59623c"
-  integrity sha512-FcbEmoxDEGYvm2W3rQzVzcuo66+dDJjzzVDs+QwRmZLHYofGmMGwIKPqzF86/YW+euMDa7sh1xjWDvz/fzByZQ==
-  dependencies:
-    postcss-value-parser "^4.2.0"
-
-"@csstools/postcss-oklab-function@^5.0.17":
-  version "5.0.17"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-oklab-function/-/postcss-oklab-function-5.0.17.tgz#37d73a9fd6fa5667553de66a3f3f21df6dbae56e"
-  integrity sha512-T67O96lnrVJPS8CauWG4t4IV5WClYP0bYwlG+94qidyq8fGWM739q9GTPJqou3hgyPWq8GPfxaEAqdC/b+IilQ==
-  dependencies:
-    "@csstools/css-color-parser" "^4.2.8"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-
-"@csstools/postcss-position-area-property@^2.0.0":
-  version "2.0.0"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-position-area-property/-/postcss-position-area-property-2.0.0.tgz#3eb4cdc133584c5f413456099fa370a6ccf20140"
-  integrity sha512-TeEfzsJGB23Syv7yCm8AHCD2XTFujdjr9YYu9ebH64vnfCEvY4BG319jXAYSlNlf3Yc9PNJ6WnkDkUF5XVgSKQ==
-
-"@csstools/postcss-progressive-custom-properties@^5.1.5":
-  version "5.1.5"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-progressive-custom-properties/-/postcss-progressive-custom-properties-5.1.5.tgz#4662f103835a63a69ed9a9983b0b52995b14bebd"
-  integrity sha512-/H7shtJWwo2afnoH3IEYDD0rqxFV5T9WaUQf8PWkoHAlKrJWGR+nNQXf7EuERavt6l91eoJQAzJButsHXXwb6Q==
-  dependencies:
-    postcss-value-parser "^4.2.0"
-
-"@csstools/postcss-property-rule-optional-descriptors@^1.0.0":
-  version "1.0.0"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-property-rule-optional-descriptors/-/postcss-property-rule-optional-descriptors-1.0.0.tgz#c084f60013e83aaf0ba79947737261f2f5a9ec41"
-  integrity sha512-oPFzJF1R8bbFRYVcGKHFbHjhKUP2unw4tkTTlpa3E1aCI+XUr/4h6vwdWOegkyxPb9v0vk9tixIL+Npyx1L0qA==
-
-"@csstools/postcss-property-rule-prelude-list@^2.0.4":
-  version "2.0.4"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-property-rule-prelude-list/-/postcss-property-rule-prelude-list-2.0.4.tgz#5966031a6448590669e384b8c6e100d435aff8f9"
-  integrity sha512-3MbpYTA3l9rJ3JOP2Fn829A6WwCXrYQEVbhV0iBQ7AXH2dC0QKlRnFUmCt4Ryg5r+Jp0cim0FJpD652oXZvHgA==
-  dependencies:
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-
-"@csstools/postcss-random-function@^4.0.6":
-  version "4.0.6"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-random-function/-/postcss-random-function-4.0.6.tgz#144f0a379573d7c35c9ffe782fdb4b9eb6e3e97e"
-  integrity sha512-lmOudw4TpmfitSucT4kqqg81G7EjBzcKvNj+BVBcdLWfvu2AFJRa/8h8s/u7/83ynGpzwR1YWU3DsBzNNJfhRQ==
-  dependencies:
-    "@csstools/css-calc" "^3.4.4"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-
-"@csstools/postcss-relative-color-syntax@^4.0.17":
-  version "4.0.17"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-relative-color-syntax/-/postcss-relative-color-syntax-4.0.17.tgz#fd1a79adff5a47e6ccb1f8a95db57b0ef737854d"
-  integrity sha512-Fkxa5prNN2g8sIRtoiBnjQcS5Y49ovp5BCnObOoUsNq8xVqM0Di6soyiZhIGggOscq7HD0A5GZIKv/7wXvfg/A==
-  dependencies:
-    "@csstools/css-color-parser" "^4.2.8"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-
-"@csstools/postcss-scope-pseudo-class@^5.0.0":
-  version "5.0.0"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-scope-pseudo-class/-/postcss-scope-pseudo-class-5.0.0.tgz#74e8cabcb46b1ffae31cf9df2a106fd2f14aefcd"
-  integrity sha512-kBrBFJcAji3MSHS4qQIihPvJfJC5xCabXLbejqDMiQi+86HD4eMBiTayAo46Urg7tlEmZZQFymFiJt+GH6nvXw==
-  dependencies:
-    postcss-selector-parser "^7.1.1"
-
-"@csstools/postcss-sign-functions@^2.0.10":
-  version "2.0.10"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-sign-functions/-/postcss-sign-functions-2.0.10.tgz#9afdaaa37661e1d0e1db5d776b8c90c89b9b158c"
-  integrity sha512-EW0CW4IlMsu017JHlWarjpCnvc2qHvZwAMvR3Nuo2NXF6gjnu1UgYa25hxxt7r1887N6Yz00ahUIt6bx6vwaGw==
-  dependencies:
-    "@csstools/css-calc" "^3.4.4"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-
-"@csstools/postcss-stepped-value-functions@^5.0.10":
-  version "5.0.10"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-stepped-value-functions/-/postcss-stepped-value-functions-5.0.10.tgz#362fce1532768444ad25d2a985d4e63167f6274f"
-  integrity sha512-qIIV3WmDkTnhKNZuIxWszhaoGbGoT7vTPEb51DK5hDT1ZO3r477L+OBHIGFdNCVLtcQjqFHvzf8RiOSJnkXqBQ==
-  dependencies:
-    "@csstools/css-calc" "^3.4.4"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-
-"@csstools/postcss-syntax-descriptor-syntax-production@^2.0.2":
-  version "2.0.2"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-syntax-descriptor-syntax-production/-/postcss-syntax-descriptor-syntax-production-2.0.2.tgz#2e94b138f30ba6bfc39cea16e5cdca463b874621"
-  integrity sha512-OTxaQhq+tlQDGpDUvrbUrvqiFMLgCx/MlYfitqfLXro5S7+pV+wCg2MTjlBd39Z4l6MeAeKE8RinPuSbgSJzGA==
-  dependencies:
-    "@csstools/css-tokenizer" "^4.0.3"
-
-"@csstools/postcss-system-ui-font-family@^2.0.4":
-  version "2.0.4"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-system-ui-font-family/-/postcss-system-ui-font-family-2.0.4.tgz#a3966752a57f8c3201989ec7360430e6d0aec782"
-  integrity sha512-2JVMXWQI5g4QNVwNSLTggAPgh6fgnD7t9wJCcfxmDaV5qKeLmCpgUYnDogFDNjjvmMcvT1wgnlsv1QYOMXi8vQ==
-  dependencies:
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-
-"@csstools/postcss-text-decoration-shorthand@^5.0.8":
-  version "5.0.8"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-text-decoration-shorthand/-/postcss-text-decoration-shorthand-5.0.8.tgz#8969734f5bc7523a1cc48d41ca43354bdaa5f322"
-  integrity sha512-kRX8aYi5o3AxSoqFqlv2LUL7GA3xUuX8oMtmZ7baHEbJO+fw+EDyNmsv6WKkayX2LDcypJcdmw+08QHKHNQ9og==
-  dependencies:
-    "@csstools/color-helpers" "^6.1.3"
-    postcss-value-parser "^4.2.0"
-
-"@csstools/postcss-trigonometric-functions@^5.0.10":
-  version "5.0.10"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-trigonometric-functions/-/postcss-trigonometric-functions-5.0.10.tgz#071a3b616f6be9fc7a6aacf34af6431b629a812e"
-  integrity sha512-z6ZeTGbHrAKEeSSdsOUfNMt0IgnPOdGXmY1HDRTa6qJtrSgVSY7DoKPL4DN1jP8KM3XcgCvyCoX3UhsYDzMkPg==
-  dependencies:
-    "@csstools/css-calc" "^3.4.4"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-
-"@csstools/postcss-unset-value@^5.0.0":
-  version "5.0.0"
-  resolved "https://registry.yarnpkg.com/@csstools/postcss-unset-value/-/postcss-unset-value-5.0.0.tgz#722d7131f9b468791dbc73485c811c1ae2232edf"
-  integrity sha512-EoO54sS2KCIfesvHyFYAW99RtzwHdgaJzhl7cqKZSaMYKZv3fXSOehDjAQx8WZBKn1JrMd7xJJI1T1BxPF7/jA==
-
-"@csstools/selector-resolve-nested@^4.0.2":
-  version "4.0.2"
-  resolved "https://registry.yarnpkg.com/@csstools/selector-resolve-nested/-/selector-resolve-nested-4.0.2.tgz#14d25d3dcaa9dd989eec0a75c5dc51557febb876"
-  integrity sha512-JpjNBJFA+4OnAHKRK4AMp8xrYyLhI9XapOeBlP2PhRU/IylSw+1ep3BFNTksBJnrTS3KT6kqKNVfpzLLwZUW5Q==
-
-"@csstools/selector-specificity@^6.0.1":
-  version "6.0.1"
-  resolved "https://registry.yarnpkg.com/@csstools/selector-specificity/-/selector-specificity-6.0.1.tgz#7c5f0ef843e1bc8dd0c2438be134bd31bf298622"
-  integrity sha512-MBuqFIIvqk4S593MGAskTkPpEUUzZNvGzh8mMxEwl3oHwjQlXmqHEDxNbN3Y0Tsh+xjmem4GZjeg7I0qkwBivg==
-
-"@csstools/utilities-for-private-properties@^1.0.1":
-  version "1.0.1"
-  resolved "https://registry.yarnpkg.com/@csstools/utilities-for-private-properties/-/utilities-for-private-properties-1.0.1.tgz#45d78cd62f783bc73f2076bc33ad4ba3d5f1001d"
-  integrity sha512-3xvIQTdcmQIWhFFpp78sQZ9h4apCBpihx640EzLNYSxWcT9/MI/6QBZcGJ2GDtUdMdOutW7rT4YLDRPPiGO2QA==
-  dependencies:
-    "@csstools/generate-idents" "^1.0.0"
-    "@csstools/utilities-for-property-registrations" "^1.0.0"
-
-"@csstools/utilities-for-property-registrations@^1.0.0":
-  version "1.0.0"
-  resolved "https://registry.yarnpkg.com/@csstools/utilities-for-property-registrations/-/utilities-for-property-registrations-1.0.0.tgz#0216e1dbc924424de91141862faf08b71908cd2e"
-  integrity sha512-wdbqjAVKoP6QRgo2ZKGAtn9lKvxH3hHxSeILdh5VAbGwTmtPKnvVSrXwPZydmjwY8XEA7bQITu/V6pzMN6Zy0A==
-
-"@csstools/utilities@^3.0.0":
-  version "3.0.0"
-  resolved "https://registry.yarnpkg.com/@csstools/utilities/-/utilities-3.0.0.tgz#8c07044bd66f08c51f63fe5575a63f1b9a8bec8a"
-  integrity sha512-etDqA/4jYvOGBM6yfKCOsEXfH96BKztZdgGmGqKi2xHnDe0ILIBraRspwgYatJH9JsCZ5HCGoCst8w18EKOAdg==
 
 "@discoveryjs/json-ext@^1.1.0":
   version "1.1.0"
@@ -1231,7 +760,7 @@ at-least-node@^1.0.0:
   resolved "https://registry.yarnpkg.com/at-least-node/-/at-least-node-1.0.0.tgz#602cd4b46e844ad4effc92a8011a3c46e0238dc2"
   integrity sha512-+q/t7Ekv1EDY2l6Gda6LLiX14rU9TV20Wa3ofeQmwPFZbOMo9DXrLbOjFaaclkXKWidIaopwAObQDqwWtGUjqg==
 
-autoprefixer@^10.6.2, autoprefixer@^10.7.1:
+autoprefixer@^10.7.1:
   version "10.7.1"
   resolved "https://registry.yarnpkg.com/autoprefixer/-/autoprefixer-10.7.1.tgz#8ff07e1c11b7d34dc58e1e62fabc9afa90654d25"
   integrity sha512-31gytPEDUG/d6BMWYKP32EyyLmA0fxcR1sRuLsaOXrxq4qNVFcRLx9SUuWRqqoNzpynlxcyDHvCuOMjnWNJ9mQ==
@@ -1322,7 +851,7 @@ braces@^3.0.3, braces@~3.0.2:
   dependencies:
     fill-range "^7.1.1"
 
-browserslist@^4.28.1, browserslist@^4.29.5, browserslist@^4.29.6:
+browserslist@^4.28.1, browserslist@^4.29.6:
   version "4.29.6"
   resolved "https://registry.yarnpkg.com/browserslist/-/browserslist-4.29.6.tgz#1a1873937c88f82aca6d0ae6ebba262d971a3b16"
   integrity sha512-CmVVIQ3RVc5HxYEc9X84GvxK/C8C1wH8TlKAiO7uTxF8PDwt7r8t9Qk3J9NkMOVzX5O/HbLv3yzxZg9HPrnI9w==
@@ -1603,22 +1132,6 @@ cross-spawn@^7.0.3:
     shebang-command "^2.0.0"
     which "^2.0.1"
 
-css-blank-pseudo@^8.0.2:
-  version "8.0.2"
-  resolved "https://registry.yarnpkg.com/css-blank-pseudo/-/css-blank-pseudo-8.0.2.tgz#14e97f95c8cb0484b0a742f2203b660447f5ea81"
-  integrity sha512-slkPVai9igcMmQqbbb6j1Y2PI6kSyKHKYspouvZbU74ZepumYlFmPEDGJWULh1dLtYyPMHoVqFwOByrSBvOq2g==
-  dependencies:
-    postcss-selector-parser "^7.1.1"
-
-css-has-pseudo@^8.0.2:
-  version "8.0.2"
-  resolved "https://registry.yarnpkg.com/css-has-pseudo/-/css-has-pseudo-8.0.2.tgz#595355203dea7666fc41bca6076c4ad4bb1a52fe"
-  integrity sha512-QETMa6SoTlDAa8Xou5Rnmv/28c9QnuMYMCbk3yRO1Pl6fzerXNevZA+oFFoQgxtCjch5VAQkN+gyHFlJnkV77Q==
-  dependencies:
-    "@csstools/selector-specificity" "^6.0.1"
-    postcss-selector-parser "^7.1.1"
-    postcss-value-parser "^4.2.0"
-
 css-loader@^7.1.5:
   version "7.1.5"
   resolved "https://registry.yarnpkg.com/css-loader/-/css-loader-7.1.5.tgz#5f6a61c1e528c2dfcc9cbfa1e044e9061c99efce"
@@ -1632,11 +1145,6 @@ css-loader@^7.1.5:
     postcss-modules-values "^4.0.0"
     postcss-value-parser "^4.2.0"
     semver "^7.6.3"
-
-css-prefers-color-scheme@^11.0.1:
-  version "11.0.1"
-  resolved "https://registry.yarnpkg.com/css-prefers-color-scheme/-/css-prefers-color-scheme-11.0.1.tgz#0dfa8e892ac185674324df11b1cff8d5be8661b1"
-  integrity sha512-JjBlS/GDGlqUBXS5duzFsSOMF5NJmnd11tGggppuhZeur7c1DEFWMw4xDPrUlRzfKt6AectVaiV622dZXpOPHA==
 
 css-select@^4.1.3:
   version "4.3.0"
@@ -1658,11 +1166,6 @@ css-what@^6.0.1:
   version "6.1.0"
   resolved "https://registry.yarnpkg.com/css-what/-/css-what-6.1.0.tgz#fb5effcf76f1ddea2c81bdfaa4de44e79bac70f4"
   integrity sha512-HTUrgRJ7r4dsZKU6GjmpfRK1O76h97Z8MfS1G0FozR+oF2kG6Vfe8JE6zwrkbxigziPHinCJ+gCPjA9EaBDtRw==
-
-cssdb@^8.12.0:
-  version "8.12.1"
-  resolved "https://registry.yarnpkg.com/cssdb/-/cssdb-8.12.1.tgz#a4ba9691d6b25380adb99c17869e0cb47da13607"
-  integrity sha512-PEs3M37NKHUDIyMHRv82LYKHudUhBSyDbK83yfZwtwxGauKuvE4Lvaf3e2IDu00PS91pX/QH37hEaTfZufFo5g==
 
 cssnano@^10.1.1:
   version "10.1.1"
@@ -3902,132 +3405,12 @@ pify@^2.3.0:
   resolved "https://registry.yarnpkg.com/pify/-/pify-2.3.0.tgz#ed141a6ac043a849ea588498e7dca8b15330e90c"
   integrity sha512-udgsAY+fTnvv7kI7aaxbqwWNb0AHiB0qBO89PZKPkoTmGOgdbrHDKD+0B2X4uTfJ/FT1R09r9gTsjUjNJotuog==
 
-postcss-attribute-case-insensitive@^8.0.2:
-  version "8.0.2"
-  resolved "https://registry.yarnpkg.com/postcss-attribute-case-insensitive/-/postcss-attribute-case-insensitive-8.0.2.tgz#862ed5a1b88231f7f179b120483a645eaa47ecac"
-  integrity sha512-vziJbOnUBWOzSwDpXJSVmBKz2KPP51/QNNXTZ/Vg3md/7BHbWrXCayHWbf8ekJoJDusqfkZcUdfM/i5txlK2sw==
-  dependencies:
-    postcss-selector-parser "^7.1.1"
-
 postcss-calc@^11.3.0:
   version "11.3.0"
   resolved "https://registry.yarnpkg.com/postcss-calc/-/postcss-calc-11.3.0.tgz#b0d961d7aeaf662c024d463b9dffb48c227a4277"
   integrity sha512-DjOpy9au57PK8MXPrjDbGIVjO6VN4CGy4ADzPGi1vEJ0XOpJ/MxoCB5FRgQ3Hnv58oobpBZtERS/qwQVT3WPWQ==
   dependencies:
     "@csstools/css-tokenizer" "^4.0.2"
-
-postcss-clamp@^4.1.0:
-  version "4.1.0"
-  resolved "https://registry.yarnpkg.com/postcss-clamp/-/postcss-clamp-4.1.0.tgz#7263e95abadd8c2ba1bd911b0b5a5c9c93e02363"
-  integrity sha512-ry4b1Llo/9zz+PKC+030KUnPITTJAHeOwjfAyyB60eT0AorGLdzp52s31OsPRHRf8NchkgFoG2y6fCfn1IV1Ow==
-  dependencies:
-    postcss-value-parser "^4.2.0"
-
-postcss-color-functional-notation@^8.0.17:
-  version "8.0.17"
-  resolved "https://registry.yarnpkg.com/postcss-color-functional-notation/-/postcss-color-functional-notation-8.0.17.tgz#8ece602790fde62be63d225e8ec0cbe34c0e64c1"
-  integrity sha512-3hBecQQa6nL2SqaHtKDmWevjjn7+B+IFKkFhDNAMqxrRdEwiJUbGojtAUzw9dtxDRCIoSy4tgpOKjUa0QxZaIw==
-  dependencies:
-    "@csstools/css-color-parser" "^4.2.8"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-
-postcss-color-hex-alpha@^11.0.1:
-  version "11.0.1"
-  resolved "https://registry.yarnpkg.com/postcss-color-hex-alpha/-/postcss-color-hex-alpha-11.0.1.tgz#5505e335c68a9efacc7dd131fbc7fc2ad10153df"
-  integrity sha512-eZ+rhgVGXHmHTb7NJmTRNG0+ocf0Pccw6FoP+04B31NCjrjT5+SejLT3qevMzCUZp8tks7e9+aYz+nMIJ4Im+g==
-  dependencies:
-    "@csstools/utilities" "^3.0.0"
-    postcss-value-parser "^4.2.0"
-
-postcss-color-rebeccapurple@^11.0.1:
-  version "11.0.1"
-  resolved "https://registry.yarnpkg.com/postcss-color-rebeccapurple/-/postcss-color-rebeccapurple-11.0.1.tgz#c31a9de915182857937c0d5918ce2652dcab0a72"
-  integrity sha512-KlnC+kEJF2gsOddvyIG2Y940/IVhiyMSdZIArdvWt15ApV9RS0Eb3ulApmz8vcb3dXVdiVraLZndYQQb8JCcjw==
-  dependencies:
-    "@csstools/utilities" "^3.0.0"
-    postcss-value-parser "^4.2.0"
-
-postcss-custom-media@^12.0.4:
-  version "12.0.4"
-  resolved "https://registry.yarnpkg.com/postcss-custom-media/-/postcss-custom-media-12.0.4.tgz#2c6152ed55d80d816c53997040b263fe7c3071f4"
-  integrity sha512-ycmk10nx6vzRmzpcZXKU471Fbhsq583yRHGg1cA5HTZBEJob0Su83jTpw3KkPzfJrSXSP/TiL6bgWUuE4797Cw==
-  dependencies:
-    "@csstools/cascade-layer-name-parser" "^3.0.3"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/media-query-list-parser" "^5.0.3"
-
-postcss-custom-properties@^15.0.5:
-  version "15.0.5"
-  resolved "https://registry.yarnpkg.com/postcss-custom-properties/-/postcss-custom-properties-15.0.5.tgz#86007d3a43b06de75b25934fe45bde4d4ef77b93"
-  integrity sha512-i7M/CaSxX7Oc205u5676bMAmoczwB6FYnnGnQmJau3M8T4J/Wp+ZiZYBZWxGRwnGQYk+nWxGXmX/PDmf0ctV4g==
-  dependencies:
-    "@csstools/cascade-layer-name-parser" "^3.0.3"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/utilities" "^3.0.0"
-    postcss-value-parser "^4.2.0"
-
-postcss-custom-selectors@^9.0.5:
-  version "9.0.5"
-  resolved "https://registry.yarnpkg.com/postcss-custom-selectors/-/postcss-custom-selectors-9.0.5.tgz#9cbe1061f4bfccaafcdab2429f86287e8f0686e4"
-  integrity sha512-FU7mf/7Oo+w1k7R1ZK6zcCYlj72FwCbJCgOji7FB7d9JFz9RvVnSAu82E0m64yxuVl5YpEhUlNSW4Wc2NuRSow==
-  dependencies:
-    "@csstools/cascade-layer-name-parser" "^3.0.3"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    postcss-selector-parser "^7.1.8"
-
-postcss-dir-pseudo-class@^10.0.0:
-  version "10.0.0"
-  resolved "https://registry.yarnpkg.com/postcss-dir-pseudo-class/-/postcss-dir-pseudo-class-10.0.0.tgz#c5ead4e9af647b8acdf022a096727df12ff83968"
-  integrity sha512-DmtIzULpyC8XaH4b5AaUgt4Jic4QmrECqidNCdR7u7naQFdnxX80YI06u238a+ZVRXwURDxVzy0s/UQnWmpVeg==
-  dependencies:
-    postcss-selector-parser "^7.1.1"
-
-postcss-double-position-gradients@^7.0.6:
-  version "7.0.6"
-  resolved "https://registry.yarnpkg.com/postcss-double-position-gradients/-/postcss-double-position-gradients-7.0.6.tgz#521b1a409eb7182436195617e1102142d398a7db"
-  integrity sha512-u/zmhWtTSGy/dIrUpV+8vLRtweOvl71dBG4m3jKmura8JUuKXJfrVB0vT0O+Vh4HPQ6A/BsBdMV0oXDyyrcIhQ==
-  dependencies:
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-    postcss-value-parser "^4.2.0"
-
-postcss-focus-visible@^11.0.0:
-  version "11.0.0"
-  resolved "https://registry.yarnpkg.com/postcss-focus-visible/-/postcss-focus-visible-11.0.0.tgz#b56b41fa86fad518a66965a9b70e75578aef598b"
-  integrity sha512-VG1a9kBKizUBWS66t5xyB4uLONBnvZLCmZXxT40FALu8EF0QgVZBYy5ApC0KhmpHsv+pvHMJHB3agKHwmocWjw==
-  dependencies:
-    postcss-selector-parser "^7.1.1"
-
-postcss-focus-within@^10.0.1:
-  version "10.0.1"
-  resolved "https://registry.yarnpkg.com/postcss-focus-within/-/postcss-focus-within-10.0.1.tgz#c76656a80c70e69bb86545f9c8c2dbc1ac9eda12"
-  integrity sha512-A5w/D1q/PR6eRqXwwLZPNxNYMSbLOgelxHw2I/HAV4+okY8bxvafbrmuoy+xPuWSXahpVoUO2aw72PYlYEXXAg==
-  dependencies:
-    postcss-selector-parser "^7.1.1"
-
-postcss-font-variant@^5.0.0:
-  version "5.0.0"
-  resolved "https://registry.yarnpkg.com/postcss-font-variant/-/postcss-font-variant-5.0.0.tgz#efd59b4b7ea8bb06127f2d031bfbb7f24d32fa66"
-  integrity sha512-1fmkBaCALD72CK2a9i468mA/+tr9/1cBxRRMXOUaZqO43oWPR5imcyPjXwuv7PXbCid4ndlP5zWhidQVVa3hmA==
-
-postcss-gap-properties@^7.0.0:
-  version "7.0.0"
-  resolved "https://registry.yarnpkg.com/postcss-gap-properties/-/postcss-gap-properties-7.0.0.tgz#dfce0e627461996b1ced7109c8594f28cca342ec"
-  integrity sha512-PSDF2QoZMRUbsINvXObQgxx4HExRP85QTT8qS/YN9fBsCPWCqUuwqAD6E6PNp0BqL/jU1eyWUBORaOK/J/9LDA==
-
-postcss-image-set-function@^8.0.2:
-  version "8.0.2"
-  resolved "https://registry.yarnpkg.com/postcss-image-set-function/-/postcss-image-set-function-8.0.2.tgz#ced2ff6f0d66a4f082556e88abcb154224d88757"
-  integrity sha512-tlV1b1yhLtPDIN0tQnBB6mvYCwpI0LFfoTXhoC1S8ZeyDMJyIaV3zzk5bDXUXLnChqAFS10s2ZYmtmltyRrevQ==
-  dependencies:
-    "@csstools/utilities" "^3.0.0"
-    postcss-value-parser "^4.2.0"
 
 postcss-import@^14.1.0:
   version "14.1.0"
@@ -4045,17 +3428,6 @@ postcss-js@^4.0.0:
   dependencies:
     camelcase-css "^2.0.1"
 
-postcss-lab-function@^8.0.17:
-  version "8.0.17"
-  resolved "https://registry.yarnpkg.com/postcss-lab-function/-/postcss-lab-function-8.0.17.tgz#ef8c97c86cdf674d8b4c5837477e73d257ab4d52"
-  integrity sha512-21Cg/cIjMhAAE/PwQ91OWe73uV+pvLN4mdLHfrPEnYgysaTDCPUuz8twSURIH3d738tkiaC6kNARD4MjQzJwXQ==
-  dependencies:
-    "@csstools/css-color-parser" "^4.2.8"
-    "@csstools/css-parser-algorithms" "^4.0.3"
-    "@csstools/css-tokenizer" "^4.0.3"
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/utilities" "^3.0.0"
-
 postcss-load-config@^3.1.4:
   version "3.1.4"
   resolved "https://registry.yarnpkg.com/postcss-load-config/-/postcss-load-config-3.1.4.tgz#1ab2571faf84bb078877e1d07905eabe9ebda855"
@@ -4072,13 +3444,6 @@ postcss-loader@^8.2.2:
     cosmiconfig "^9.0.0"
     jiti "^2.5.1"
     semver "^7.6.2"
-
-postcss-logical@^9.0.2:
-  version "9.0.2"
-  resolved "https://registry.yarnpkg.com/postcss-logical/-/postcss-logical-9.0.2.tgz#d7cc351223067837325b70124658c1417e45f1f3"
-  integrity sha512-hcAp6ThkFhTaUaJExyvCX+Qot5tD5JD0A5IKT8CLymPcRYMDQnjhYEkyY7FKary5XLz1Ji/ystLqPIp6rl3P5w==
-  dependencies:
-    postcss-value-parser "^4.2.0"
 
 postcss-modules-extract-imports@^3.1.0:
   version "3.1.0"
@@ -4115,142 +3480,6 @@ postcss-nested@6.0.0:
   dependencies:
     postcss-selector-parser "^6.0.10"
 
-postcss-nesting@^14.0.3:
-  version "14.0.3"
-  resolved "https://registry.yarnpkg.com/postcss-nesting/-/postcss-nesting-14.0.3.tgz#2b6d89bcfd526bc7133ae78e5b793f7c57cc5c0a"
-  integrity sha512-S6NJP2WFinT50vIo7fu3Z8PrTgng3P0ky47a5wQSrQpsH3WS82ZpjkIdAs+2ltRkk0wU7vRBKLYM96qY0RvKjA==
-  dependencies:
-    "@csstools/selector-resolve-nested" "^4.0.2"
-    "@csstools/selector-specificity" "^6.0.1"
-    postcss-selector-parser "^7.1.1"
-
-postcss-opacity-percentage@^3.0.0:
-  version "3.0.0"
-  resolved "https://registry.yarnpkg.com/postcss-opacity-percentage/-/postcss-opacity-percentage-3.0.0.tgz#0b0db5ed5db5670e067044b8030b89c216e1eb0a"
-  integrity sha512-K6HGVzyxUxd/VgZdX04DCtdwWJ4NGLG212US4/LA1TLAbHgmAsTWVR86o+gGIbFtnTkfOpb9sCRBx8K7HO66qQ==
-
-postcss-overflow-shorthand@^7.0.1:
-  version "7.0.1"
-  resolved "https://registry.yarnpkg.com/postcss-overflow-shorthand/-/postcss-overflow-shorthand-7.0.1.tgz#8b2502b2c47cb532304901c1b00809ecc164f4a4"
-  integrity sha512-EMeD00k39rnwz/4dDED1+nDQn4nZBX/H7ymhZfu+9bUh0hnvjrl47eD9Brx6FXIJnRgVAqdsmx6StbakT/lzdA==
-  dependencies:
-    postcss-value-parser "^4.2.0"
-
-postcss-page-break@^3.0.4:
-  version "3.0.4"
-  resolved "https://registry.yarnpkg.com/postcss-page-break/-/postcss-page-break-3.0.4.tgz#7fbf741c233621622b68d435babfb70dd8c1ee5f"
-  integrity sha512-1JGu8oCjVXLa9q9rFTo4MbeeA5FMe00/9C7lN4va606Rdb+HkxXtXsmEDrIraQ11fGz/WvKWa8gMuCKkrXpTsQ==
-
-postcss-place@^11.0.1:
-  version "11.0.1"
-  resolved "https://registry.yarnpkg.com/postcss-place/-/postcss-place-11.0.1.tgz#72f729a15a738882aa80ec874c7065d35b6baf9a"
-  integrity sha512-ZzjqL89xxfrjeX+9hGpe/UVZ6NdblvPQH1ysinfGfmCRD8t9wem2VcSxojKcXRudSoIocvgi8BklIFstZJjnUQ==
-  dependencies:
-    postcss-value-parser "^4.2.0"
-
-postcss-preset-env@^11.6.3:
-  version "11.6.3"
-  resolved "https://registry.yarnpkg.com/postcss-preset-env/-/postcss-preset-env-11.6.3.tgz#302f860786831231fd011358eb49dcab66a6c3e0"
-  integrity sha512-OnlKRtcRZaqsy1yZ195MJcqAriCN+cNEinXchJK1cKROAoV5mWJR36hCtCDHWn0yOqLw6/bT4LluztPKyELyBA==
-  dependencies:
-    "@csstools/postcss-alpha-function" "^2.0.17"
-    "@csstools/postcss-cascade-layers" "^6.0.2"
-    "@csstools/postcss-color-function" "^5.0.16"
-    "@csstools/postcss-color-function-display-p3-linear" "^2.0.17"
-    "@csstools/postcss-color-mix-function" "^4.0.17"
-    "@csstools/postcss-color-mix-variadic-function-arguments" "^2.0.17"
-    "@csstools/postcss-container-rule-prelude-list" "^1.0.5"
-    "@csstools/postcss-content-alt-text" "^3.0.9"
-    "@csstools/postcss-contrast-color-function" "^3.0.17"
-    "@csstools/postcss-custom-functions" "^1.1.0"
-    "@csstools/postcss-exponential-functions" "^3.0.10"
-    "@csstools/postcss-fit-tolerance-property" "^1.0.1"
-    "@csstools/postcss-font-format-keywords" "^5.0.0"
-    "@csstools/postcss-font-width-property" "^1.0.0"
-    "@csstools/postcss-gamut-mapping" "^3.0.17"
-    "@csstools/postcss-gradients-interpolation-method" "^6.0.17"
-    "@csstools/postcss-hwb-function" "^5.0.17"
-    "@csstools/postcss-ic-unit" "^5.0.6"
-    "@csstools/postcss-image-function" "^1.0.8"
-    "@csstools/postcss-initial" "^3.0.0"
-    "@csstools/postcss-is-pseudo-class" "^6.0.3"
-    "@csstools/postcss-light-dark-function" "^3.0.9"
-    "@csstools/postcss-logical-float-and-clear" "^4.0.0"
-    "@csstools/postcss-logical-overflow" "^3.0.0"
-    "@csstools/postcss-logical-overscroll-behavior" "^3.0.0"
-    "@csstools/postcss-logical-resize" "^4.0.0"
-    "@csstools/postcss-logical-viewport-units" "^4.0.5"
-    "@csstools/postcss-media-minmax" "^3.0.9"
-    "@csstools/postcss-media-queries-aspect-ratio-number-values" "^4.0.3"
-    "@csstools/postcss-mixins" "^1.2.0"
-    "@csstools/postcss-nested-calc" "^5.0.2"
-    "@csstools/postcss-normalize-display-values" "^5.0.1"
-    "@csstools/postcss-oklab-function" "^5.0.17"
-    "@csstools/postcss-position-area-property" "^2.0.0"
-    "@csstools/postcss-progressive-custom-properties" "^5.1.5"
-    "@csstools/postcss-property-rule-optional-descriptors" "^1.0.0"
-    "@csstools/postcss-property-rule-prelude-list" "^2.0.4"
-    "@csstools/postcss-random-function" "^4.0.6"
-    "@csstools/postcss-relative-color-syntax" "^4.0.17"
-    "@csstools/postcss-scope-pseudo-class" "^5.0.0"
-    "@csstools/postcss-sign-functions" "^2.0.10"
-    "@csstools/postcss-stepped-value-functions" "^5.0.10"
-    "@csstools/postcss-syntax-descriptor-syntax-production" "^2.0.2"
-    "@csstools/postcss-system-ui-font-family" "^2.0.4"
-    "@csstools/postcss-text-decoration-shorthand" "^5.0.8"
-    "@csstools/postcss-trigonometric-functions" "^5.0.10"
-    "@csstools/postcss-unset-value" "^5.0.0"
-    autoprefixer "^10.6.2"
-    browserslist "^4.29.5"
-    css-blank-pseudo "^8.0.2"
-    css-has-pseudo "^8.0.2"
-    css-prefers-color-scheme "^11.0.1"
-    cssdb "^8.12.0"
-    postcss-attribute-case-insensitive "^8.0.2"
-    postcss-clamp "^4.1.0"
-    postcss-color-functional-notation "^8.0.17"
-    postcss-color-hex-alpha "^11.0.1"
-    postcss-color-rebeccapurple "^11.0.1"
-    postcss-custom-media "^12.0.4"
-    postcss-custom-properties "^15.0.5"
-    postcss-custom-selectors "^9.0.5"
-    postcss-dir-pseudo-class "^10.0.0"
-    postcss-double-position-gradients "^7.0.6"
-    postcss-focus-visible "^11.0.0"
-    postcss-focus-within "^10.0.1"
-    postcss-font-variant "^5.0.0"
-    postcss-gap-properties "^7.0.0"
-    postcss-image-set-function "^8.0.2"
-    postcss-lab-function "^8.0.17"
-    postcss-logical "^9.0.2"
-    postcss-nesting "^14.0.3"
-    postcss-opacity-percentage "^3.0.0"
-    postcss-overflow-shorthand "^7.0.1"
-    postcss-page-break "^3.0.4"
-    postcss-place "^11.0.1"
-    postcss-pseudo-class-any-link "^11.0.1"
-    postcss-replace-overflow-wrap "^4.0.0"
-    postcss-selector-not "^9.0.0"
-
-postcss-pseudo-class-any-link@^11.0.1:
-  version "11.0.1"
-  resolved "https://registry.yarnpkg.com/postcss-pseudo-class-any-link/-/postcss-pseudo-class-any-link-11.0.1.tgz#5388b92688d74efa8a7dadfbdb0b03f8b57e5140"
-  integrity sha512-39ttgCONWBYj3ENBkoMXsrcGr7uT8VjTzmBtkMmTcb6gVrrZ8+W2lFFhPLVJdmp/IbWLgQTCoon4JIvdjwk6JQ==
-  dependencies:
-    postcss-selector-parser "^7.1.1"
-
-postcss-replace-overflow-wrap@^4.0.0:
-  version "4.0.0"
-  resolved "https://registry.yarnpkg.com/postcss-replace-overflow-wrap/-/postcss-replace-overflow-wrap-4.0.0.tgz#d2df6bed10b477bf9c52fab28c568b4b29ca4319"
-  integrity sha512-KmF7SBPphT4gPPcKZc7aDkweHiKEEO8cla/GjcBK+ckKxiZslIu3C4GCRW3DNfL0o7yW7kMQu9xlZ1kXRXLXtw==
-
-postcss-selector-not@^9.0.0:
-  version "9.0.0"
-  resolved "https://registry.yarnpkg.com/postcss-selector-not/-/postcss-selector-not-9.0.0.tgz#ce526f2806a9a075243d1cdb26e891abd6000e31"
-  integrity sha512-xhAtTdHnVU2M/CrpYOPyRUvg3njhVlKmn2GNYXDaRJV9Ygx4d5OkSkc7NINzjUqnbDFtaKXlISOBeyMXU/zyFQ==
-  dependencies:
-    postcss-selector-parser "^7.1.1"
-
 postcss-selector-parser@^6.0.10, postcss-selector-parser@^6.0.11:
   version "6.1.6"
   resolved "https://registry.yarnpkg.com/postcss-selector-parser/-/postcss-selector-parser-6.1.6.tgz#b2dbe250e407e5334ee2e8f0ef8b2e6d164fde7e"
@@ -4258,7 +3487,7 @@ postcss-selector-parser@^6.0.10, postcss-selector-parser@^6.0.11:
   dependencies:
     util-deprecate "^1.0.2"
 
-postcss-selector-parser@^7.0.0, postcss-selector-parser@^7.1.1, postcss-selector-parser@^7.1.8:
+postcss-selector-parser@^7.0.0:
   version "7.2.1"
   resolved "https://registry.yarnpkg.com/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz#7d53306479cfe1f40117f80aa6331e31667bc845"
   integrity sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==
