@@ -218,7 +218,19 @@ targets:
     doc: "Build website and copy it to play.go path"
     depends: ["info"]
     steps:
-      - $: cd web/play && yarn install && yarn tailwind-elm && yarn build
+      - $: rm -rf web/play/dist/
+      - $: cd web/play && yarn install --frozen-lockfile && yarn tailwind-elm && yarn build
+      # Webpack can succeed even when the minifier emits invalid chunks (#476).
+      - $: &check-web-js |
+          files=(web/play/dist/**/*.js(ND.))
+          if (( $#files == 0 )); then
+            echo "No JavaScript files in web/play/dist" >&2
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            node --check "$file" || exit 1
+          done
+          echo "Checked $#files JavaScript files in web/play/dist"
       - $: touch web/play/node_modules/go.mod
       - $: rm -rf internal/app/pimo/client/*
       - $: cp -r web/play/dist/* internal/app/pimo/client
@@ -231,8 +243,9 @@ targets:
     depends: ["info", "wasm"]
     steps:
       - $: rm -rf web/play/dist/
-      - $: cd web/play && yarn install && yarn tailwind-elm && yarn wasm
+      - $: cd web/play && yarn install --frozen-lockfile && yarn tailwind-elm && yarn wasm
       - $: sed -i 's~{{ version }}~={realtag}~g' web/play/dist/main.js
+      - $: *check-web-js
 
   # run "neon -props '{wasmbuildpaths: ["path/to/main/package1","path/to/main/package2"]}' wasm" to compile specific targets
   # example : neon -props '{wasmbuildpaths: ["wasm/play"]}' wasm

@@ -9,3 +9,36 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "daily"
+  - package-ecosystem: "npm" # Yarn Classic 1.22
+    directory: "/web/play"
+    schedule:
+      interval: "weekly"
+    groups:
+      play-browser:
+        applies-to: version-updates
+        patterns: ["d3", "lz-string", "mermaid", "monaco-editor", "monaco-yaml"]
+        update-types: ["minor", "patch"]
+      play-elm:
+        applies-to: version-updates
+        patterns: ["elm", "elm-*"]
+        update-types: ["minor", "patch"]
+      play-build:
+        applies-to: version-updates
+        patterns:
+          - "webpack*"
+          - "*-webpack-plugin"
+          - "*-loader"
+          - "postcss"
+          - "autoprefixer"
+          - "cssnano"
+          - "tailwindcss"
+          - "@tailwindcss/*"
+        update-types: ["minor", "patch"]
+    ignore:
+      # Keep 8.0.1: newer releases double-quote Elm paths on Windows (#476).
+      # Ignore version updates only, so security fixes remain reviewable.
+      - dependency-name: "elm-webpack-loader"
+        update-types:
+          - "version-update:semver-patch"
+          - "version-update:semver-minor"
+          - "version-update:semver-major"
