@@ -19,7 +19,7 @@ The PIMO Play frontend in `web/play` uses Yarn Classic 1.22 and requires Node.js
 
 To run the development server, start `pimo play` on its default port 3010, then run `yarn install --frozen-lockfile`, `yarn tailwind-elm` and `yarn start` in `web/play`. The development server forwards `/play` and `/flow` requests to `pimo play`.
 
-To update dependencies intentionally, edit `web/play/package.json` and run `yarn install` without `--frozen-lockfile` in `web/play`, or use `yarn upgrade <package>` to refresh a resolution within its range. Review and commit the `yarn.lock` diff along with any manifest changes. Keep `elm-webpack-loader` pinned to `8.0.1` until newer versions work on Windows (#476).
+To update dependencies intentionally, edit `web/play/package.json` and run `yarn install` without `--frozen-lockfile` in `web/play`, or use `yarn upgrade <package>` to refresh a resolution within its range. Review and commit the `yarn.lock` diff along with any manifest changes. Keep `elm-webpack-loader` pinned to `8.0.1` until newer versions work on Windows (#476). Pin `elm-test` revisions exactly: Yarn Classic can resolve `^0.19.1-revision18` to the older `0.19.1` release when refreshing the lockfile.
 
 From the repository root in the initialized devcontainer, run `neon build-web build-web-wasm` to verify both production builds. These are the same targets used by PR CI (`neon test-int`) and releases. Each installs from the frozen lockfile, generates the Tailwind Elm modules and checks every emitted JavaScript file with `node --check`. The embedded build is checked before the WASM build replaces `web/play/dist`.
 
