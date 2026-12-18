@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797533893986,
+  "lastUpdate": 1797603057350,
   "repoUrl": "https://github.com/CGI-FR/PIMO",
   "entries": {
     "Benchmark": [
@@ -19578,6 +19578,126 @@ window.BENCHMARK_DATA = {
             "value": 280,
             "unit": "allocs/op",
             "extra": "425713 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "44274230+adrienaury@users.noreply.github.com",
+            "name": "Adrien Aury",
+            "username": "adrienaury"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a6859fc39f8a82f5c36a03ee8406651ee9d3e70f",
+          "message": "fix(deps): update PIMO Play Webpack and CSS tooling (#471) (#476)\n\n* fix(deps): update PIMO Play webpack loaders and plugins\n\nUpdate webpack to 5.114 with css-loader 7, style-loader 4,\ncopy-webpack-plugin 14, html-webpack-plugin 5.6,\nstring-replace-loader 3.3 and monaco-editor-webpack-plugin 7.1.\n\nDeclare webpack-merge 6 explicitly because every webpack config imports\nit; it was only available through webpack-cli 4.\n\nPin elm-webpack-loader to 8.0.1. It tracks Elm module dependencies when\nthe development server watches the compiler, unlike 7.0.1. Releases\n8.0.2 and later quote Elm sources on Windows, which breaks compilation\nthrough Yarn's elm.cmd shim. Reuse the pinned Elm 0.19.1-6 package for\nthe loader's optional Elm dependency instead of downloading Elm 0.19.3.\n\nRemove elm-hot-webpack-loader, which no configuration uses and whose\npeer range only accepts elm-webpack-loader 7.\n\nRefs #471\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\n\n* fix(deps): update PIMO Play webpack-cli and development server\n\nUpdate webpack-cli to 7.3 and webpack-dev-server to 6.4. The new server\ndrops sockjs, selfsigned and node-forge, and moves to express 5,\nhttp-proxy-middleware 4, webpack-dev-middleware 8 and ws 8.23.\n\nConvert the development server proxy to the array syntax required since\nwebpack-dev-server 5. /play and /flow are still forwarded to the local\npimo play server on port 3010.\n\nwebpack-dev-server 6 requires Node.js 22.15.0 or later. The\ndevcontainer, CI and release workflows use Node.js 24 from Alpine.\n\nRefs #471\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\n\n* fix(deps): update PIMO Play PostCSS and Tailwind tooling\n\nUpdate postcss to 8.5, postcss-loader to 8, postcss-preset-env to 11\nand cssnano to 10, and declare autoprefixer explicitly because\npostcss.config.cjs requires it. cssnano 10 no longer depends on svgo.\n\nUpdate Tailwind CSS to 3.2.7 and keep it on 3.2.x. elm-tailwind-modules\n0.4 generates invalid Elm definitions such as from_0% for Tailwind 3.3\nand later. elm-tailwind-modules 0.5 requires a different generated API\nand the matheus23/elm-tailwind-modules-base Elm package, so it is left\nfor a dedicated change.\n\nRemove @tailwindcss/typography. No Elm module uses its prose utilities,\nthe production bundle is byte-identical without it, and every 0.5.x\nrelease pins the vulnerable postcss-selector-parser 6.0.10.\n\nRefresh brace-expansion, minimatch, lodash, rollup, picomatch and terser\nwithin their existing ranges.\n\nRefs #471\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\n\n* docs(play): document the PIMO Play Node.js baseline\n\nDeclare the Node.js versions required by the PIMO Play tooling in\nweb/play/package.json. cssnano 10 requires Node.js 22.22.3, 24.15.0\nor 26, and webpack-dev-server 6 requires Node.js 22.15.0 or later.\n\nExplain in CONTRIBUTING.md how the devcontainer provides Node.js and how\nto run the development server against pimo play.\n\nRefs #471\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\n\n* fix(deps): refresh PIMO Play webpack plugin lock entries\n\nRefresh ajv, loader-utils and micromatch within their existing ranges.\nThis removes ajv 8.11.0, loader-utils 2.0.2 and micromatch 4.0.5, which\nyarn audit still reported through webpack plugins.\n\nRefs #471\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\n\n* fix(play): keep Terser as the PIMO Play JavaScript minifier\n\nwebpack 5.114 minifies JavaScript with its own minifier by default. On\nthe compiled Elm application it drops the selector argument of the\nelm-css makeSnippet function, so main.js fails to parse and PIMO Play\nrenders an empty page.\n\nConfigure minimizer-webpack-plugin, which webpack already uses, with\nits Terser implementation and the compress options webpack used before.\n\nRefs #471\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\n\n* fix(deps): refresh PIMO Play semver lock entry\n\ncross-spawn 6.0.10, required by node-elm-compiler through the\ntargeted resolution, depends on semver@^5.5.0. Refresh only that\nlock entry from 5.7.1 to 5.7.3, which is within the existing range,\nto fix the ReDoS alerts #111 and #340 without adding a resolution\nor a direct dependency.\n\nRefs #471\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\n\n* chore(deps): remove unused postcss-preset-env\n\npostcss.config.cjs only loads autoprefixer and cssnano, and no\nwebpack, PostCSS or browserslist configuration references\npostcss-preset-env. Remove it instead of upgrading it: this drops\n90 of the 695 packages in yarn.lock without changing the version of\nany remaining package.\n\nBoth yarn build and yarn wasm emit byte-identical files before and\nafter the removal (201 and 203 files compared by SHA-256).\n\nRefs #471\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\n\n---------\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+          "timestamp": "2026-12-18T14:59:11+01:00",
+          "tree_id": "1e95fdbfdacf5f97c9d3b9ccb9391ea85d30d6fb",
+          "url": "https://github.com/CGI-FR/PIMO/commit/a6859fc39f8a82f5c36a03ee8406651ee9d3e70f"
+        },
+        "date": 1797603057028,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 26182,
+            "unit": "ns/op\t   16998 B/op\t     154 allocs/op",
+            "extra": "456423 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 26182,
+            "unit": "ns/op",
+            "extra": "456423 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 16998,
+            "unit": "B/op",
+            "extra": "456423 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 154,
+            "unit": "allocs/op",
+            "extra": "456423 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 1383546,
+            "unit": "ns/op\t  557419 B/op\t    1946 allocs/op",
+            "extra": "8295 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 1383546,
+            "unit": "ns/op",
+            "extra": "8295 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 557419,
+            "unit": "B/op",
+            "extra": "8295 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 1946,
+            "unit": "allocs/op",
+            "extra": "8295 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 2168202,
+            "unit": "ns/op\t 1518975 B/op\t   20794 allocs/op",
+            "extra": "5416 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 2168202,
+            "unit": "ns/op",
+            "extra": "5416 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 1518975,
+            "unit": "B/op",
+            "extra": "5416 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 20794,
+            "unit": "allocs/op",
+            "extra": "5416 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv)",
+            "value": 34796,
+            "unit": "ns/op\t   23808 B/op\t     280 allocs/op",
+            "extra": "362322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - ns/op",
+            "value": 34796,
+            "unit": "ns/op",
+            "extra": "362322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - B/op",
+            "value": 23808,
+            "unit": "B/op",
+            "extra": "362322 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - allocs/op",
+            "value": 280,
+            "unit": "allocs/op",
+            "extra": "362322 times\n4 procs"
           }
         ]
       }
