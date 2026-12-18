@@ -1,4 +1,5 @@
 import HtmlWebPackPlugin from 'html-webpack-plugin';
+import MinimizerPlugin from 'minimizer-webpack-plugin';
 import MonacoWebpackPlugin from 'monaco-editor-webpack-plugin';
 
 
@@ -42,6 +43,18 @@ export default (isProd) => {
             ignored: /node_modules/,
             aggregateTimeout: 200,
             poll: 1000
+        },
+        optimization: {
+            // webpack 5.114 minifies JavaScript with its own minifier by default,
+            // which drops an argument from the compiled Elm application.
+            minimizer: [
+                new MinimizerPlugin({
+                    minify: MinimizerPlugin.terserMinify,
+                    minimizerOptions: {
+                        compress: { passes: 2 },
+                    },
+                }),
+            ],
         },
         plugins: [
             new HtmlWebPackPlugin(),

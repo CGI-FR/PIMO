@@ -37,6 +37,7 @@
         "elm-test": "^0.19.1-revision7",
         "elm-webpack-loader": "8.0.1",
         "html-webpack-plugin": "^5.6.8",
+        "minimizer-webpack-plugin": "^5.16.2",
         "postcss": "^8.5.35",
         "postcss-loader": "^8.2.2",
         "postcss-preset-env": "^11.6.3",
