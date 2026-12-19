@@ -1,10 +1,12 @@
 "use strict";
-import { editor, Uri } from "monaco-editor";
-import { setDiagnosticsOptions } from "monaco-yaml";
+import * as monaco from "monaco-editor/editor";
+import { configureMonacoYaml } from "monaco-yaml";
 import { Elm } from "./Main";
 import LZString from "lz-string";
 import mermaid from "mermaid";
 import * as d3 from "d3";
+
+const { editor, Uri } = monaco;
 
 var app = Elm.Main.init({ flags: "{{ version }}" });
 
@@ -119,7 +121,27 @@ function initBackend() {
 // The uri is used for the schema file match.
 const modelUri = Uri.parse("file://masking.yml");
 
-setDiagnosticsOptions({
+// monaco-yaml creates its worker with monaco-worker-manager, which still calls
+// editor.createWebWorker with { moduleId, label, createData }. monaco-editor 0.58
+// ignores these options and expects a Worker instead, so the YAML worker never starts.
+// Create the worker like monaco-editor does for its own languages: get it from the
+// MonacoEnvironment set by monaco-editor-webpack-plugin, then send createData.
+function createLegacyWebWorker({ moduleId, label, createData, host, keepIdleModels }) {
+  const environment = globalThis.MonacoEnvironment;
+  const worker = Promise.resolve(
+    typeof environment.getWorker === "function"
+      ? environment.getWorker(moduleId, label)
+      : new Worker(environment.getWorkerUrl(moduleId, label), { name: label })
+  ).then((w) => {
+    w.postMessage("ignore"); // consumed by monaco-worker-manager before it initializes the worker
+    w.postMessage(createData);
+    return w;
+  });
+
+  return editor.createWebWorker({ worker, host, keepIdleModels });
+}
+
+configureMonacoYaml({ ...monaco, editor: { ...editor, createWebWorker: createLegacyWebWorker } }, {
   enableSchemaRequest: true,
   hover: true,
   completion: true,
