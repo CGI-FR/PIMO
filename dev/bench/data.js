@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797680689062,
+  "lastUpdate": 1797683460166,
   "repoUrl": "https://github.com/CGI-FR/PIMO",
   "entries": {
     "Benchmark": [
@@ -20418,6 +20418,126 @@ window.BENCHMARK_DATA = {
             "value": 280,
             "unit": "allocs/op",
             "extra": "494080 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "44274230+adrienaury@users.noreply.github.com",
+            "name": "Adrien Aury",
+            "username": "adrienaury"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d7b256db33c7f70d9f56555e2b24e7d17dff1ab0",
+          "message": "fix(play): migrate to elm-tailwind-modules 0.5.0 (#484)\n\n* chore(deps-dev): bump elm-tailwind-modules\n\nBumps the play-elm group with 1 update in the /web/play directory: [elm-tailwind-modules](https://github.com/matheus23/elm-tailwind-modules).\n\n\nUpdates `elm-tailwind-modules` from 0.4.1 to 0.5.0\n- [Changelog](https://github.com/matheus23/elm-tailwind-modules/blob/master/CHANGELOG.md)\n- [Commits](https://github.com/matheus23/elm-tailwind-modules/commits)\n\n---\nupdated-dependencies:\n- dependency-name: elm-tailwind-modules\n  dependency-version: 0.5.0\n  dependency-type: direct:development\n  update-type: version-update:semver-minor\n  dependency-group: play-elm\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\n\n* fix(play): migrate to elm-tailwind-modules 0.5.0 color API\n\nelm-tailwind-modules 0.5.0 generates a Tailwind.Theme module and color\nutilities that take a color argument (bg_blue_500 -> bg_color blue_500).\nThe generated code also needs the matheus23/elm-tailwind-modules-base\nElm package.\n\n- add matheus23/elm-tailwind-modules-base 1.0.0 to elm.json\n- import Tailwind.Theme and use text_color, bg_color and border_color\n\nThe computed styles of PIMO Play are unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01EgtLyGUetL7aBVVVC5Yshm\n\n---------\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>\nCo-authored-by: Claude <noreply@anthropic.com>",
+          "timestamp": "2026-12-19T13:24:18+01:00",
+          "tree_id": "5aa950de254d5c8320d756cd7bfab05b84a1f459",
+          "url": "https://github.com/CGI-FR/PIMO/commit/d7b256db33c7f70d9f56555e2b24e7d17dff1ab0"
+        },
+        "date": 1797683459657,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 15604,
+            "unit": "ns/op\t   16989 B/op\t     154 allocs/op",
+            "extra": "735340 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 15604,
+            "unit": "ns/op",
+            "extra": "735340 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 16989,
+            "unit": "B/op",
+            "extra": "735340 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 154,
+            "unit": "allocs/op",
+            "extra": "735340 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 945485,
+            "unit": "ns/op\t  571193 B/op\t    1951 allocs/op",
+            "extra": "12610 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 945485,
+            "unit": "ns/op",
+            "extra": "12610 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 571193,
+            "unit": "B/op",
+            "extra": "12610 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 1951,
+            "unit": "allocs/op",
+            "extra": "12610 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 1291263,
+            "unit": "ns/op\t 1518910 B/op\t   20793 allocs/op",
+            "extra": "9196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 1291263,
+            "unit": "ns/op",
+            "extra": "9196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 1518910,
+            "unit": "B/op",
+            "extra": "9196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 20793,
+            "unit": "allocs/op",
+            "extra": "9196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv)",
+            "value": 23679,
+            "unit": "ns/op\t   23991 B/op\t     280 allocs/op",
+            "extra": "582313 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - ns/op",
+            "value": 23679,
+            "unit": "ns/op",
+            "extra": "582313 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - B/op",
+            "value": 23991,
+            "unit": "B/op",
+            "extra": "582313 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - allocs/op",
+            "value": 280,
+            "unit": "allocs/op",
+            "extra": "582313 times\n4 procs"
           }
         ]
       }
