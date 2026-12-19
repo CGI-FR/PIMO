@@ -1948,12 +1948,13 @@ elm-format@^0.8.8:
   resolved "https://registry.yarnpkg.com/elm-solve-deps-wasm/-/elm-solve-deps-wasm-2.0.0.tgz#8214705876fbcd9789cf6ab2db45ec781b5c1234"
   integrity sha512-11OV8FgB9qsth/F94q2SJjb1MoEgbworSyNM1L+YlxVoaxp7wtWPyA8cNcPEkSoIKG1B8Tqg68ED1P6dVamHSg==
 
-elm-tailwind-modules@^0.4.0:
-  version "0.4.1"
-  resolved "https://registry.yarnpkg.com/elm-tailwind-modules/-/elm-tailwind-modules-0.4.1.tgz#2e18a62a353b19eb551893daf8cce77af389b771"
-  integrity sha512-0gTUbzlMevzsem0i2OhtKFpwRPUj+DuSPr6oeU1Ple6Zxfy283vlxLzQOVtIgfxfgh2q1fPCDDvm5q8KjKIMHg==
+elm-tailwind-modules@^0.5.0:
+  version "0.5.0"
+  resolved "https://registry.yarnpkg.com/elm-tailwind-modules/-/elm-tailwind-modules-0.5.0.tgz#e47607397239f5b5df9335bbd5b7400144d52ec5"
+  integrity sha512-Ad03E6lZwB2Fa+OoLTSzlRKOIzO+T5jTgTOHl53WREmNZPxcaJ+1acwdM/7RJrTkTfvoXi241pdfzzOBQX5r2A==
   dependencies:
     chalk "^4.1.1"
+    color-name "^1.1.4"
     commander "^7.2.0"
     css-what "^5.0.0"
     deep-equal "^2.0.3"
@@ -4092,15 +4093,10 @@ ts-dedent@^2.2.0:
   resolved "https://registry.yarnpkg.com/ts-dedent/-/ts-dedent-2.2.0.tgz#39e4bd297cd036292ae2394eb3412be63f563bb5"
   integrity sha512-q5W7tVM71e2xjHZTlgfTDoPF/SmqKG5hddq9SzR49CH2hayqRKJtQ4mtRlSxKaJlR/+9rEM+mnBHf7I2/BQcpQ==
 
-tslib@^2.0.0:
+tslib@^2.0.0, tslib@^2.0.3, tslib@^2.2.0:
   version "2.9.1"
   resolved "https://registry.yarnpkg.com/tslib/-/tslib-2.9.1.tgz#8986213ba2f17f38ba39a7c43d0e565a9134ff5f"
   integrity sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==
-
-tslib@^2.0.3, tslib@^2.2.0:
-  version "2.4.0"
-  resolved "https://registry.yarnpkg.com/tslib/-/tslib-2.4.0.tgz#7cecaa7f073ce680a05847aa77be941098f36dc3"
-  integrity sha512-d6xOpEDfsi2CZVlPQzGeux8XMwLT9hssAsaPYExaQMuYskwb+x1x7J371tWlbBdWHroy99KnVB6qIkUbs5X3UQ==
 
 type-is@^2.1.0:
   version "2.1.0"
