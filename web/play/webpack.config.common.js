@@ -7,7 +7,13 @@ export default (isProd) => {
     return {
         resolve: {
             modules: ["./src", "node_modules"],
-            extensions: [".js", ".es", ".elm", ".scss", ".png"]
+            extensions: [".js", ".es", ".elm", ".scss", ".png"],
+            alias: {
+                // monaco-worker-manager (used by the monaco-yaml worker) imports the
+                // pre-0.56 path of the editor worker, which the "exports" field of
+                // monaco-editor >= 0.56 no longer resolves. Point it to the public path.
+                "monaco-editor/esm/vs/editor/editor.worker.js$": "monaco-editor/editor/editor.worker.js",
+            },
         },
         module: {
             rules: [
