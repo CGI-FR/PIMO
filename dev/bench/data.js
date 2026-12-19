@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797683460166,
+  "lastUpdate": 1797684338265,
   "repoUrl": "https://github.com/CGI-FR/PIMO",
   "entries": {
     "Benchmark": [
@@ -20538,6 +20538,126 @@ window.BENCHMARK_DATA = {
             "value": 280,
             "unit": "allocs/op",
             "extra": "582313 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "44274230+adrienaury@users.noreply.github.com",
+            "name": "Adrien Aury",
+            "username": "adrienaury"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "6d8cc36d94d085403ff57021efcf6dcba8b590af",
+          "message": "fix(play): update monaco-editor to 0.58, monaco-yaml to 5, d3 and lz-string (#485)\n\n* chore(deps-dev): bump elm-tailwind-modules\n\nBumps the play-elm group with 1 update in the /web/play directory: [elm-tailwind-modules](https://github.com/matheus23/elm-tailwind-modules).\n\n\nUpdates `elm-tailwind-modules` from 0.4.1 to 0.5.0\n- [Changelog](https://github.com/matheus23/elm-tailwind-modules/blob/master/CHANGELOG.md)\n- [Commits](https://github.com/matheus23/elm-tailwind-modules/commits)\n\n---\nupdated-dependencies:\n- dependency-name: elm-tailwind-modules\n  dependency-version: 0.5.0\n  dependency-type: direct:development\n  update-type: version-update:semver-minor\n  dependency-group: play-elm\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\n\n* fix(play): migrate to elm-tailwind-modules 0.5.0 color API\n\nelm-tailwind-modules 0.5.0 generates a Tailwind.Theme module and color\nutilities that take a color argument (bg_blue_500 -> bg_color blue_500).\nThe generated code also needs the matheus23/elm-tailwind-modules-base\nElm package.\n\n- add matheus23/elm-tailwind-modules-base 1.0.0 to elm.json\n- import Tailwind.Theme and use text_color, bg_color and border_color\n\nThe computed styles of PIMO Play are unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01EgtLyGUetL7aBVVVC5Yshm\n\n* fix(play): update monaco-editor to 0.58, monaco-yaml to 5, d3 and lz-string\n\nSupersedes the Dependabot play-browser group update (d3 7.9.2,\nlz-string 1.5.0, monaco-editor 0.58.0), which broke the PIMO Play build,\nand the changes needed to make it work:\n\n- monaco-yaml 4 imports a monaco-editor path that the \"exports\" field of\n  monaco-editor >= 0.56 no longer resolves: update to monaco-yaml 5.5.1\n  and its configureMonacoYaml API.\n- import the light monaco-editor/editor entry point: the monaco-editor\n  entry point now loads every language and feature, which\n  monaco-editor-webpack-plugin no longer trims to yaml and json (the\n  site would double in size).\n- alias the pre-0.56 editor worker path still imported by\n  monaco-worker-manager (used by the monaco-yaml worker).\n- monaco-worker-manager creates the YAML worker with the createWebWorker\n  options { moduleId, label, createData } that monaco-editor 0.58 ignores,\n  so YAML validation, completion and hover silently stopped working.\n  Create the worker from MonacoEnvironment and pass it with the new API.\n- deduplicate d3 in yarn.lock so mermaid and PIMO Play share d3 7.9.2.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01EgtLyGUetL7aBVVVC5Yshm\n\n---------\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>\nCo-authored-by: Claude <noreply@anthropic.com>",
+          "timestamp": "2026-12-19T13:38:19+01:00",
+          "tree_id": "275509678a8c92f1a57b03afdca7af92bc0422c1",
+          "url": "https://github.com/CGI-FR/PIMO/commit/6d8cc36d94d085403ff57021efcf6dcba8b590af"
+        },
+        "date": 1797684337764,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 17639,
+            "unit": "ns/op\t   16974 B/op\t     154 allocs/op",
+            "extra": "691120 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 17639,
+            "unit": "ns/op",
+            "extra": "691120 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 16974,
+            "unit": "B/op",
+            "extra": "691120 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 154,
+            "unit": "allocs/op",
+            "extra": "691120 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 1047484,
+            "unit": "ns/op\t  556173 B/op\t    1945 allocs/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 1047484,
+            "unit": "ns/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 556173,
+            "unit": "B/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 1945,
+            "unit": "allocs/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 1450820,
+            "unit": "ns/op\t 1518666 B/op\t   20793 allocs/op",
+            "extra": "8072 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 1450820,
+            "unit": "ns/op",
+            "extra": "8072 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 1518666,
+            "unit": "B/op",
+            "extra": "8072 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 20793,
+            "unit": "allocs/op",
+            "extra": "8072 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv)",
+            "value": 25762,
+            "unit": "ns/op\t   23864 B/op\t     280 allocs/op",
+            "extra": "485179 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - ns/op",
+            "value": 25762,
+            "unit": "ns/op",
+            "extra": "485179 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - B/op",
+            "value": 23864,
+            "unit": "B/op",
+            "extra": "485179 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - allocs/op",
+            "value": 280,
+            "unit": "allocs/op",
+            "extra": "485179 times\n4 procs"
           }
         ]
       }
