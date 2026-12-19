@@ -4,13 +4,14 @@ import Html.Styled exposing (..)
 import Html.Styled.Attributes as Attr exposing (..)
 import Play exposing (Msg(..), init_sandbox)
 import Style exposing (onCustomClick)
+import Tailwind.Theme exposing (..)
 import Tailwind.Utilities as Tw exposing (..)
 
 
 view : String -> Html Msg
 view version =
     div
-        [ Attr.css [ mb_5, flex, space_x_4, items_baseline, bg_black, text_white ] ]
+        [ Attr.css [ mb_5, flex, space_x_4, items_baseline, bg_color black, text_color white ] ]
         [ div
             [ Attr.css [ m_5, font_sans, text_4xl, font_bold ]
             ]
@@ -22,7 +23,7 @@ view version =
                 [ text "PIMO Play" ]
             ]
         , div
-            [ Attr.css [ text_slate_200, text_sm ]
+            [ Attr.css [ text_color slate_200, text_sm ]
             ]
             [ text "A playground for "
             , a
