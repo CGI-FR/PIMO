@@ -6,6 +6,7 @@ import Html.Styled.Attributes as Attr exposing (..)
 import Play exposing (..)
 import Style exposing (h_x_px, onCustomClick)
 import Tailwind.Breakpoints as Bp
+import Tailwind.Theme exposing (..)
 import Tailwind.Utilities exposing (..)
 
 
@@ -14,8 +15,8 @@ selected =
     css
         [ inline_block
         , p_1
-        , text_blue_600
-        , bg_gray_100
+        , text_color blue_600
+        , bg_color gray_100
         , rounded_t_lg
         ]
 
@@ -27,8 +28,8 @@ notSelected =
         , p_1
         , rounded_t_lg
         , Css.hover
-            [ text_gray_600
-            , bg_gray_50
+            [ text_color gray_600
+            , bg_color gray_50
             ]
         ]
 
@@ -42,9 +43,9 @@ tabView maskingView =
             , text_sm
             , font_medium
             , text_center
-            , text_gray_500
+            , text_color gray_500
             , border_b
-            , border_gray_200
+            , border_color gray_200
             ]
         ]
         [ li
