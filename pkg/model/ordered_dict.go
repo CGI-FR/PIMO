@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"strconv"
 
 	"github.com/rs/zerolog/log"
 
@@ -118,17 +119,32 @@ func CleanTypes(inter interface{}) interface{} {
 		}
 		return tab
 	case json.Number:
-		resFloat64, err := typedInter.Float64()
-		if err == nil {
-			return resFloat64
+		// Preserve integers that cannot be represented exactly as float64
+		// (abs > 2^53). Smaller integers and decimals stay float64 so existing
+		// numeric masks keep working unchanged.
+		if i, err := typedInter.Int64(); err == nil {
+			const maxExact = 1 << 53
+			if i >= -maxExact && i <= maxExact {
+				return float64(i)
+			}
+			return typedInter
+		}
+		if f, err := typedInter.Float64(); err == nil {
+			return f
 		}
 		return typedInter.String()
 	case uint64:
-		res := float64(typedInter)
-		return res
+		const maxExactU = 1 << 53
+		if typedInter <= maxExactU {
+			return float64(typedInter)
+		}
+		return json.Number(strconv.FormatUint(typedInter, 10))
 	case int64:
-		res := float64(typedInter)
-		return res
+		const maxExactI = 1 << 53
+		if typedInter >= -maxExactI && typedInter <= maxExactI {
+			return float64(typedInter)
+		}
+		return json.Number(strconv.FormatInt(typedInter, 10))
 	default:
 		return inter
 	}

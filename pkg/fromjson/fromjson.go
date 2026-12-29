@@ -19,6 +19,7 @@ package fromjson
 
 import (
 	"encoding/json"
+	"strings"
 
 	"github.com/cgi-fr/pimo/pkg/model"
 	"github.com/rs/zerolog/log"
@@ -42,8 +43,10 @@ func (am MaskEngine) MaskContext(context model.Dictionary, key string, contexts 
 
 	switch t := value.(type) {
 	case string:
+		dec := json.NewDecoder(strings.NewReader(t))
+		dec.UseNumber()
 		var result interface{}
-		err := json.Unmarshal([]byte(t), &result)
+		err := dec.Decode(&result)
 		if err != nil {
 			return context, err
 		}
