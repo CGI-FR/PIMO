@@ -87,7 +87,7 @@ func setupMockCommand(rootCmd *cobra.Command) {
 			if serverAuth != "" {
 				if !strings.Contains(serverAuth, ":") {
 					password := askPassword("enter password for server authentication: ")
-					proxyAuth = proxyAuth + ":" + password
+					serverAuth = serverAuth + ":" + password
 				}
 				client.Transport = &TransportWithAuth{
 					wrapped: client.Transport,

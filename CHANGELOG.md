@@ -14,6 +14,10 @@ Types of changes
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities.
 
+## [2.0.1]
+
+- `Fixed` panic in `pimo mock` when the password for `--user` is prompted
+
 ## [2.0.0]
 
 - `Changed` `hash`, `hashInUri`, `hashInCSV` and their template functions (`MaskHash`, `MaskHashInUri`, `MaskHashInCSV`) now honor the seed. When a seed is configured (`seed` in the masking file, `--seed` flag or a mask's `seed.field`), the value is selected with HMAC-SHA256 keyed by that seed instead of an unkeyed FNV-1a hash.
