@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797685650520,
+  "lastUpdate": 1798551792032,
   "repoUrl": "https://github.com/CGI-FR/PIMO",
   "entries": {
     "Benchmark": [
@@ -20778,6 +20778,126 @@ window.BENCHMARK_DATA = {
             "value": 280,
             "unit": "allocs/op",
             "extra": "489814 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "jonatasemidio@gmail.com",
+            "name": "Jonatas Emidio",
+            "username": "jonatasemidio"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "7a4781704a95dfd0d119c67a3b3f6e7c6b4b9b7a",
+          "message": "fix(mock): pimo mock --user panics when password is prompted (#493)\n\n* fix(mock): append prompted password to serverAuth instead of proxyAuth\n\nSigned-off-by: Jonatas Emidio <jonatasemidio@users.noreply.github.com>\n\n* doc: update CHANGELOG for version 2.0.1\n\nAdd changelog entry for version 2.0.1 fixing panic in pimo mock.\n\n---------\n\nSigned-off-by: Jonatas Emidio <jonatasemidio@users.noreply.github.com>\nCo-authored-by: Jonatas Emidio <jonatasemidio@users.noreply.github.com>\nCo-authored-by: Adrien Aury <44274230+adrienaury@users.noreply.github.com>",
+          "timestamp": "2026-12-29T14:33:52+01:00",
+          "tree_id": "1685a4a0d92e86e9588b42ed249df69b54c1ece7",
+          "url": "https://github.com/CGI-FR/PIMO/commit/7a4781704a95dfd0d119c67a3b3f6e7c6b4b9b7a"
+        },
+        "date": 1798551791402,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 27126,
+            "unit": "ns/op\t   16992 B/op\t     154 allocs/op",
+            "extra": "426553 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 27126,
+            "unit": "ns/op",
+            "extra": "426553 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 16992,
+            "unit": "B/op",
+            "extra": "426553 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 154,
+            "unit": "allocs/op",
+            "extra": "426553 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 1470600,
+            "unit": "ns/op\t  559204 B/op\t    1947 allocs/op",
+            "extra": "8054 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 1470600,
+            "unit": "ns/op",
+            "extra": "8054 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 559204,
+            "unit": "B/op",
+            "extra": "8054 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 1947,
+            "unit": "allocs/op",
+            "extra": "8054 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 2231328,
+            "unit": "ns/op\t 1517846 B/op\t   20794 allocs/op",
+            "extra": "5400 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 2231328,
+            "unit": "ns/op",
+            "extra": "5400 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 1517846,
+            "unit": "B/op",
+            "extra": "5400 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 20794,
+            "unit": "allocs/op",
+            "extra": "5400 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv)",
+            "value": 37674,
+            "unit": "ns/op\t   23940 B/op\t     280 allocs/op",
+            "extra": "332690 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - ns/op",
+            "value": 37674,
+            "unit": "ns/op",
+            "extra": "332690 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - B/op",
+            "value": 23940,
+            "unit": "B/op",
+            "extra": "332690 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - allocs/op",
+            "value": 280,
+            "unit": "allocs/op",
+            "extra": "332690 times\n4 procs"
           }
         ]
       }
