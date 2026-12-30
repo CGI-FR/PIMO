@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798648265568,
+  "lastUpdate": 1798649249771,
   "repoUrl": "https://github.com/CGI-FR/PIMO",
   "entries": {
     "Benchmark": [
@@ -21618,6 +21618,126 @@ window.BENCHMARK_DATA = {
             "value": 280,
             "unit": "allocs/op",
             "extra": "487776 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "49699333+dependabot[bot]@users.noreply.github.com",
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "999eec2ba97416e95b99f6687c934b4afcda6874",
+          "message": "chore(deps): bump github.com/mattn/go-shellwords from 1.0.12 to 1.0.18 (#495)\n\nBumps [github.com/mattn/go-shellwords](https://github.com/mattn/go-shellwords) from 1.0.12 to 1.0.18.\n- [Release notes](https://github.com/mattn/go-shellwords/releases)\n- [Commits](https://github.com/mattn/go-shellwords/compare/v1.0.12...v1.0.18)\n\n---\nupdated-dependencies:\n- dependency-name: github.com/mattn/go-shellwords\n  dependency-version: 1.0.18\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+          "timestamp": "2026-12-30T17:38:32+01:00",
+          "tree_id": "4bf9f8c7b94fe3e64d593f5b500939387177431c",
+          "url": "https://github.com/CGI-FR/PIMO/commit/999eec2ba97416e95b99f6687c934b4afcda6874"
+        },
+        "date": 1798649248806,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 25720,
+            "unit": "ns/op\t   17017 B/op\t     154 allocs/op",
+            "extra": "436758 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 25720,
+            "unit": "ns/op",
+            "extra": "436758 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 17017,
+            "unit": "B/op",
+            "extra": "436758 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRun (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 154,
+            "unit": "allocs/op",
+            "extra": "436758 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 1312142,
+            "unit": "ns/op\t  541678 B/op\t    1930 allocs/op",
+            "extra": "9126 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 1312142,
+            "unit": "ns/op",
+            "extra": "9126 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 541678,
+            "unit": "B/op",
+            "extra": "9126 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkPimoRunLarge (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 1930,
+            "unit": "allocs/op",
+            "extra": "9126 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo)",
+            "value": 2069021,
+            "unit": "ns/op\t 1520492 B/op\t   20793 allocs/op",
+            "extra": "5763 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - ns/op",
+            "value": 2069021,
+            "unit": "ns/op",
+            "extra": "5763 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - B/op",
+            "value": 1520492,
+            "unit": "B/op",
+            "extra": "5763 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVIteration (github.com/cgi-fr/pimo/internal/app/pimo) - allocs/op",
+            "value": 20793,
+            "unit": "allocs/op",
+            "extra": "5763 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv)",
+            "value": 34767,
+            "unit": "ns/op\t   23863 B/op\t     280 allocs/op",
+            "extra": "342489 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - ns/op",
+            "value": 34767,
+            "unit": "ns/op",
+            "extra": "342489 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - B/op",
+            "value": 23863,
+            "unit": "B/op",
+            "extra": "342489 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkFindInCSVLargeVolume (github.com/cgi-fr/pimo/pkg/findincsv) - allocs/op",
+            "value": 280,
+            "unit": "allocs/op",
+            "extra": "342489 times\n4 procs"
           }
         ]
       }
